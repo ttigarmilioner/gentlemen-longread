@@ -11,7 +11,7 @@
 <style>
   /* Вариант C — карта империи Микки.
      Топографический лист: горизонтали, леса, Темза и дороги-персонажи.
-     Оранжевым — пометки того, кто вынюхивал, где спрятаны фермы. */
+     Оранжевым — пометки того, кто вынюхивал. */
   :root {
     --paper: #eef1ec;
     --paper-2: #e1e7df;
@@ -72,12 +72,6 @@
   .estate .paths { fill: none; stroke: var(--ink-2); stroke-width: .7; }
   .estate .trees circle { fill: var(--wood); stroke: #7f9a7e; stroke-width: .7; }
   .estate .house { fill: #34403a; }
-  .under { opacity: 0; }
-  html:not(.motion) .under { display: none; }
-  .under rect { fill: rgba(234, 88, 12, .08); stroke: var(--or); stroke-width: 1.2; stroke-dasharray: 5 3; }
-  .under text { fill: var(--or-text); paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
-  .under .u1 { font: 700 19px var(--f-hand); }
-  .under .u2 { font: 700 13px var(--f-hand); }
   .marks path, .target { fill: none; stroke: var(--or); stroke-width: 3; stroke-linecap: round; }
 
   .neat { position: absolute; inset: 14px; border: 1.5px solid var(--ink); pointer-events: none; }
@@ -190,11 +184,6 @@
           <path class="paths" d="M0 20V60M-40 40H40M-20 30H20V50H-20Z"/>
           <g class="trees"></g>
           <path class="house" d="M-38 -18H38V10H26V-4H8V14H-8V-4H-26V10H-38Z"/>
-          <g class="under">
-            <rect x="-58" y="-30" width="116" height="92" rx="3"/>
-            <text class="u1" x="-58" y="98">ферма</text>
-            <text class="u2" x="-58" y="116">прямо под домом</text>
-          </g>
         </g>
         <g class="marks"></g>
         <path class="target"/>
@@ -476,8 +465,7 @@
       .from(".note", { opacity: 0, x: 10, duration: .4 }, 3.5)
       .to(arrow, { strokeDashoffset: 0, duration: .5 }, 3.6);
 
-    // скролл: лист закреплён, карта приближается к обведённому поместью,
-    // и становится видно, что под домом
+    // скролл: лист закреплён, карта приближается к обведённому поместью
     const Z = { s: 1, t: 0 };
     const applyZ = () => {
       const cx = M[0] + (800 - M[0]) * Z.t, cy = M[1] + (500 - M[1]) * Z.t;
@@ -488,9 +476,7 @@
       .to(".chrome", { opacity: 0, duration: .2 }, 0)
       .to(Z, { s: () => innerWidth < 600 ? 2.3 : 3.4, t: 1, duration: 1, ease: "power2.inOut", onUpdate: applyZ }, 0)
       .to(".routes", { opacity: .3, duration: .4 }, .15)
-      .to(".marks", { opacity: .2, duration: .4 }, .15)
-      .to(".under", { opacity: 1, duration: .25 }, .6)
-      .fromTo(".under text", { opacity: 0 }, { opacity: 1, duration: .2, stagger: .08 }, .72);
+      .to(".marks", { opacity: .2, duration: .4 }, .15);
 
     // экран 2: оранжевый след идёт вдоль строки чтения и приводит к находке
     const intro = $(".intro"), frame = $(".frame"), find = $(".find"), lens = $(".lens");
