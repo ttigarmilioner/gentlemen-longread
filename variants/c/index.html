@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Джентльмены — вариант C: карта</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Oswald:wght@500&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Unbounded:wght@500;800&display=swap" rel="stylesheet">
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>
+<style>
+  /* Вариант C — карта империи Микки.
+     Топографический лист: горизонтали, леса, Темза и дороги-персонажи.
+     Оранжевым — пометки того, кто вынюхивал, где спрятаны фермы. */
+  :root {
+    --paper: #eef1ec;
+    --paper-2: #e1e7df;
+    --ink: #17221d;
+    --ink-2: #4a5850;
+    --contour: #b3c3b7;
+    --contour-2: #869d8f;
+    --wood: #d9e6d3;
+    --water: #2f6db3;
+    --or: #ea580c;
+    --or-text: #c2410c;
+    --f-wide: "Unbounded", "Arial Black", sans-serif;
+    --f-cond: "Oswald", "Arial Narrow", sans-serif;
+    --f-body: "PT Serif", Georgia, serif;
+    --f-hand: "Caveat", cursive;
+    --pad: clamp(24px, 5vw, 76px);
+  }
+  * { box-sizing: border-box; min-width: 0; }
+  html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 var(--f-body); overflow-x: clip; }
+  p, h1, h2, figure, ol { margin: 0; }
+  img { display: block; max-width: 100%; }
+
+  .switch { position: fixed; z-index: 50; right: 12px; bottom: 12px; display: flex; gap: 6px; font: 13px var(--f-body); }
+  .switch a { padding: 8px 12px; background: var(--ink); color: var(--paper); text-decoration: none; border-radius: 2px; }
+  .switch a[aria-current] { background: var(--or-text); color: #fff; }
+
+  /* ---------- экран 1: лист карты ---------- */
+  .hero { position: relative; height: 100vh; height: 100svh; min-height: 640px; overflow: hidden; }
+  .map { position: absolute; inset: 0; }
+  .map > svg { display: block; width: 100%; height: 100%; }
+  .woods .wf { fill: var(--wood); }
+  .woods .wt { fill: url(#trees); }
+  #trees circle { fill: none; stroke: #9db596; stroke-width: .9; }
+  .contours path { fill: none; stroke: var(--contour); stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .contours path.idx { stroke: var(--contour-2); stroke-width: 1.5; }
+  .river { fill: none; stroke: var(--water); stroke-width: 5; stroke-linecap: round; }
+  .river-label { font: italic 19px var(--f-body); letter-spacing: .3em; fill: var(--water); paint-order: stroke; stroke: var(--paper); stroke-width: 5px; stroke-linejoin: round; }
+  .hamlets rect { fill: var(--ink-2); }
+  .rt { transition: opacity .3s; }
+  .rt path { fill: none; stroke: var(--ink); stroke-linecap: round; stroke-linejoin: round; }
+  .r1 path { stroke-width: 3.4; }
+  .r2 .o { stroke-width: 5; }
+  .r2 .i { stroke: var(--paper); stroke-width: 2.2; }
+  .r3 path { stroke: var(--or); stroke-width: 3; stroke-dasharray: .1 7; }
+  .r4 path { stroke-width: 1.5; stroke-dasharray: 10 4 1.5 4; }
+  .r5 .o { stroke-width: 1.6; }
+  .r5 .t { stroke-width: 7; stroke-dasharray: 1.4 10; stroke-linecap: butt; }
+  .r6 path { stroke-width: 1.8; stroke-dasharray: 16 6; }
+  .r7 .o { stroke-width: .9; }
+  .r7 .d { stroke-width: 4.5; stroke-dasharray: .1 18; }
+  .r8 path { stroke: var(--water); stroke-width: 1.8; stroke-dasharray: 2 5; }
+  .map.focus .rt { opacity: .12; }
+  .map.focus .rt.hot { opacity: 1; }
+  .estate .drive-o { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
+  .estate .drive-i { fill: none; stroke: var(--paper); stroke-width: 2.6; stroke-linecap: round; }
+  .estate .lawn { fill: #e4ece0; stroke: var(--ink-2); stroke-width: .7; }
+  .estate .paths { fill: none; stroke: var(--ink-2); stroke-width: .7; }
+  .estate .trees circle { fill: var(--wood); stroke: #7f9a7e; stroke-width: .7; }
+  .estate .house { fill: #34403a; }
+  .under { opacity: 0; }
+  html:not(.motion) .under { display: none; }
+  .under rect { fill: rgba(234, 88, 12, .08); stroke: var(--or); stroke-width: 1.2; stroke-dasharray: 5 3; }
+  .under text { fill: var(--or-text); paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
+  .under .u1 { font: 700 19px var(--f-hand); }
+  .under .u2 { font: 700 13px var(--f-hand); }
+  .marks path, .target { fill: none; stroke: var(--or); stroke-width: 3; stroke-linecap: round; }
+
+  .neat { position: absolute; inset: 14px; border: 1.5px solid var(--ink); pointer-events: none; }
+  .neat::before { content: ""; position: absolute; inset: 7px; border: 1px solid var(--ink); }
+  .tk { position: absolute; }
+  .tk-t, .tk-b { left: 7px; right: 7px; height: 7px; background: repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 60px); }
+  .tk-t { top: 0; }
+  .tk-b { bottom: 0; }
+  .tk-l, .tk-r { top: 7px; bottom: 7px; width: 7px; background: repeating-linear-gradient(180deg, var(--ink) 0 1px, transparent 1px 60px); }
+  .tk-l { left: 0; }
+  .tk-r { right: 0; }
+  .chrome { position: absolute; inset: 0; pointer-events: none; }
+  .coord { position: absolute; top: 9px; transform: translateX(-50%); padding: 2px 8px; background: var(--paper); font: 500 12px/1 var(--f-cond); color: var(--ink-2); white-space: nowrap; }
+  .scalebar { position: absolute; right: calc(var(--pad) + 6px); bottom: calc(var(--pad) + 4px); display: flex; align-items: flex-end; gap: 18px; font: 500 12px/1 var(--f-cond); color: var(--ink); }
+  .north { display: grid; justify-items: center; gap: 4px; }
+  .north svg { width: 20px; height: 34px; }
+  .bar { display: grid; grid-template-columns: repeat(4, 34px); height: 8px; border: 1px solid var(--ink); }
+  .bar i:nth-child(odd) { background: var(--ink); }
+  .nums { display: flex; justify-content: space-between; margin-top: 5px; }
+
+  .hero-inner { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; align-items: flex-start; padding: calc(var(--pad) + 22px) var(--pad) calc(var(--pad) + 10px); pointer-events: none; }
+  .hero-inner > * { pointer-events: auto; }
+  .halo { text-shadow: 0 0 2px var(--paper), 0 0 4px var(--paper), 0 0 8px var(--paper), 0 0 14px var(--paper); }
+  .credit { font: 800 clamp(12px, 1vw, 14px)/1.2 var(--f-wide); letter-spacing: .3em; text-transform: uppercase; }
+  .credit b { font-weight: 800; color: var(--or-text); }
+  h1 { position: relative; margin-top: 20px; font: 800 clamp(34px, 8.4vw, 136px)/.95 var(--f-wide); }
+  h1 .the { display: block; font: 500 max(14px, .18em)/1 var(--f-wide); letter-spacing: .5em; margin-bottom: .3em; }
+  h1 .word { display: inline-block; white-space: nowrap; }
+  .plotter { position: absolute; left: 0; bottom: .12em; width: 2px; height: .78em; background: var(--or); opacity: 0; pointer-events: none; }
+  .plotter::before { content: ""; position: absolute; left: -6px; top: -14px; width: 14px; height: 14px; border: 2px solid var(--or); border-radius: 50%; box-sizing: border-box; background: var(--paper); }
+  .sub { margin-top: 16px; font: italic clamp(20px, 2vw, 28px)/1.3 var(--f-body); }
+  .legend { margin-top: auto; width: min(450px, 100%); padding: 14px 18px 12px; background: rgba(238, 241, 236, .94); border: 1.5px solid var(--ink); }
+  .legend h2 { font: 700 15px/1.2 var(--f-body); padding-bottom: 8px; margin-bottom: 6px; border-bottom: 1px solid var(--ink); }
+  .legend ol { list-style: none; padding: 0; }
+  .legend li { display: flex; align-items: center; gap: 12px; margin: 0 -4px; padding: 3px 4px; font-size: 15px; line-height: 1.35; transition: background-color .2s; }
+  .legend li:hover { background: rgba(234, 88, 12, .1); }
+  .legend .sw { flex: none; width: 46px; height: 14px; overflow: visible; }
+  .legend em { color: var(--ink-2); }
+  .note { margin-left: auto; margin-right: 0; display: flex; align-items: center; gap: 2px; font: 700 26px/1 var(--f-hand); color: var(--or-text); white-space: nowrap; transform: rotate(-4deg); }
+  @media (min-width: 1200px) { .note { margin-right: -64px; } }
+  .note svg { width: 34px; height: 16px; overflow: visible; }
+  .note path { fill: none; stroke: var(--or-text); stroke-width: 2.2; stroke-linecap: round; }
+
+  /* ---------- экран 2: след к находке ---------- */
+  .intro {
+    position: relative; padding: clamp(100px, 16vh, 180px) var(--pad) clamp(110px, 16vh, 180px);
+    background-color: var(--paper);
+    background-image: linear-gradient(var(--paper-2) 1px, transparent 1px), linear-gradient(90deg, var(--paper-2) 1px, transparent 1px);
+    background-size: 120px 120px;
+  }
+  .trail { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .trail .tp { fill: none; stroke: var(--or); stroke-width: 3; stroke-linecap: round; stroke-dasharray: .1 8; }
+  .trail .head { fill: var(--or); stroke: var(--paper); stroke-width: 3; }
+  html:not(.motion) .trail { display: none; }
+  .wrap { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; }
+  .statement { max-width: 20em; font: 500 clamp(24px, 3vw, 44px)/1.24 var(--f-wide); letter-spacing: -.01em; }
+  .motion .statement .w { color: #7b8c82; transition: color .4s; }
+  .motion .statement .w.on { color: var(--ink); }
+  .grid { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(32px, 6vw, 96px); align-items: start; margin-top: clamp(70px, 11vh, 120px); }
+  .frame { position: relative; aspect-ratio: 16 / 10; }
+  .frame::before { content: ""; position: absolute; inset: 0; border: 1.5px dashed rgba(23, 34, 29, .4); }
+  .lens { position: absolute; inset: 0; overflow: hidden; background: #000; }
+  .lens img { width: 100%; height: 100%; object-fit: cover; }
+  .motion .lens { clip-path: circle(0% at 32% 42%); }
+  .pin { position: absolute; z-index: 2; left: 32%; top: 42%; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; background: var(--or); border: 4px solid var(--paper); }
+  .find figcaption { margin-top: 16px; font: 700 30px/1.1 var(--f-hand); color: var(--or-text); transform: rotate(-2deg); transform-origin: 0 50%; }
+  .motion .find figcaption { opacity: 0; transition: opacity .5s; }
+  .motion .find.open figcaption { opacity: 1; }
+  .text p { max-width: 58ch; font-size: clamp(17px, 1.3vw, 19px); line-height: 1.7; }
+  .text p + p { margin-top: 18px; }
+
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .hero-inner { padding: 50px 24px 64px; }
+    .legend { padding: 10px 12px 8px; }
+    .legend li { gap: 10px; padding: 2px 4px; font-size: 14px; }
+    .legend .sw { width: 34px; }
+    .note { margin-right: 0; font-size: 22px; }
+    .scalebar, .coord.wide { display: none; }
+  }
+  @media (max-height: 720px) and (min-width: 561px) {
+    .legend li { padding: 1px 4px; font-size: 14px; }
+    .legend h2 { padding-bottom: 5px; margin-bottom: 4px; }
+  }
+</style>
+</head>
+<body>
+<nav class="switch" aria-label="Варианты"><a href="../a/">A</a><a href="../b/">B</a><a href="../c/" aria-current="page">C</a><a href="../../">Сайт</a></nav>
+
+<!-- ЭКРАН 1 -->
+<section class="hero">
+  <div class="map" aria-hidden="true">
+    <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <pattern id="trees" width="20" height="18" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2.4"/><circle cx="15" cy="13" r="2.4"/></pattern>
+      </defs>
+      <g id="world">
+        <g class="woods"></g>
+        <g class="contours"></g>
+        <path class="river" id="riverPath"/>
+        <text class="river-label" dy="-11"><textPath href="#riverPath" startOffset="56%">р. Темза</textPath></text>
+        <g class="hamlets"></g>
+        <g class="routes"></g>
+        <g class="estate" transform="translate(930 700)">
+          <path class="drive-o" d="M-120 40C-84 38 -44 32 -12 8"/>
+          <path class="drive-i" d="M-120 40C-84 38 -44 32 -12 8"/>
+          <rect class="lawn" x="-40" y="20" width="80" height="40"/>
+          <path class="paths" d="M0 20V60M-40 40H40M-20 30H20V50H-20Z"/>
+          <g class="trees"></g>
+          <path class="house" d="M-38 -18H38V10H26V-4H8V14H-8V-4H-26V10H-38Z"/>
+          <g class="under">
+            <rect x="-58" y="-30" width="116" height="92" rx="3"/>
+            <text class="u1" x="-58" y="98">ферма</text>
+            <text class="u2" x="-58" y="116">прямо под домом</text>
+          </g>
+        </g>
+        <g class="marks"></g>
+        <path class="target"/>
+      </g>
+    </svg>
+  </div>
+  <div class="neat" aria-hidden="true"><i class="tk tk-t"></i><i class="tk tk-r"></i><i class="tk tk-b"></i><i class="tk tk-l"></i></div>
+  <div class="chrome" aria-hidden="true">
+    <span class="coord" style="left: 22%">0°20′ з. д.</span>
+    <span class="coord wide" style="left: 44%">0°15′</span>
+    <span class="coord" style="left: 66%">0°10′</span>
+    <span class="coord wide" style="left: 88%">0°05′</span>
+    <div class="scalebar">
+      <div class="north"><svg viewBox="0 0 20 34"><path d="M10 1L10 23L2 31Z" fill="#17221d"/><path d="M10 1L18 31L10 23Z" fill="none" stroke="#17221d" stroke-width="1.2" stroke-linejoin="round"/></svg>С</div>
+      <div><div class="bar"><i></i><i></i><i></i><i></i></div><div class="nums"><span>0</span><span>1</span><span>2 мили</span></div></div>
+    </div>
+  </div>
+
+  <div class="hero-inner">
+    <p class="credit halo">Фильм <b>Гая Ричи</b></p>
+    <h1 class="halo" aria-label="The Джентльмены"><span class="the">THE</span><span class="word">ДЖЕНТЛЬМЕНЫ</span><i class="plotter" aria-hidden="true"></i></h1>
+    <p class="sub halo">Почему этот фильм стал культовым</p>
+    <div class="legend">
+      <h2>Условные обозначения</h2>
+      <ol>
+        <li data-k="0"><svg class="sw" viewBox="0 0 46 14" aria-hidden="true"></svg><span>Мэттью Макконахи <em>Микки</em></span></li>
+        <li data-k="1"><svg class="sw" viewBox="0 0 46 14" aria-hidden="true"></svg><span>Чарли Ханнэм <em>Рэймонд</em></span></li>
+        <li data-k="2"><svg class="sw" viewBox="0 0 46 14" aria-hidden="true"></svg><span>Хью Грант <em>Флетчер</em></span><span class="note" aria-hidden="true"><svg viewBox="0 0 34 16"><path d="M33 10C24 4 14 4 3 9M3 9L11 3M3 9L12 13"/></svg>какой-то тип</span></li>
+        <li data-k="3"><svg class="sw" viewBox="0 0 46 14" aria-hidden="true"></svg><span>Мишель Докери <em>Розалинд</em></span></li>
+        <li data-k="4"><svg class="sw" viewBox="0 0 46 14" aria-hidden="true"></svg><span>Колин Фаррелл <em>Тренер</em></span></li>
+        <li data-k="5"><svg class="sw" viewBox="0 0 46 14" aria-hidden="true"></svg><span>Генри Голдинг <em>Сухой Глаз</em></span></li>
+        <li data-k="6"><svg class="sw" viewBox="0 0 46 14" aria-hidden="true"></svg><span>Джереми Стронг <em>Мэттью</em></span></li>
+        <li data-k="7"><svg class="sw" viewBox="0 0 46 14" aria-hidden="true"></svg><span>Эдди Марсан <em>Большой Дэйв</em></span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ЭКРАН 2 -->
+<section class="intro">
+  <svg class="trail" aria-hidden="true">
+    <defs><clipPath id="tclip"><rect id="tclipr" x="-50" y="0" width="6000" height="0"/></clipPath></defs>
+    <path class="tp" clip-path="url(#tclip)"/>
+    <circle class="head" r="7" cx="-20" cy="-20"/>
+  </svg>
+  <div class="wrap">
+    <p class="statement">«Джентльмены» — фильм, которым Гай Ричи вернулся туда, с чего начинал: в криминальный Лондон, где у каждого бандита безупречный костюм и запасной план.</p>
+    <div class="grid">
+      <figure class="find">
+        <div class="frame">
+          <div class="lens"><img src="https://image.tmdb.org/t/p/w780/vj6uRrdfW13LpZVi6xaIhLbT3D2.jpg" alt="Золотой дерринджер в футляре — подарок Микки жене"></div>
+          <i class="pin" aria-hidden="true"></i>
+        </div>
+        <figcaption>подарок жене. заряжен.</figcaption>
+      </figure>
+      <div class="text">
+        <p>После голливудских блокбастеров — «Шерлока Холмса», «Меча короля Артура» и диснеевского «Аладдина» — режиссёр снова собрал ансамбль обаятельных негодяев, британский сленг и сюжет, который складывается, как пазл, только к финалу.</p>
+        <p>При бюджете около 22 миллионов долларов фильм собрал в прокате больше 115 миллионов, а через несколько лет превратился в сериал Netflix.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const NS = "http://www.w3.org/2000/svg";
+  const el = (tag, attrs, parent) => {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  };
+  const r1 = n => Math.round(n * 10) / 10;
+  const W = 1600, H = 1000, M = [930, 700];
+  let seed = 11;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+
+  // сглаживание ломаной: Catmull-Rom -> кубические Безье
+  const curve = (pts, closed, step = 1) => {
+    if (closed) pts = pts.concat([pts[0]]);
+    const p = step > 1 ? pts.filter((_, i) => i % step === 0 || i === pts.length - 1) : pts;
+    const n = p.length;
+    if (n < 3) return n ? "M" + p.map(q => r1(q[0]) + " " + r1(q[1])).join("L") : "";
+    let d = `M${r1(p[0][0])} ${r1(p[0][1])}`;
+    for (let i = 0; i < n - 1; i++) {
+      const a = p[i - 1] || (closed ? p[n - 2] : p[i]), b = p[i], c = p[i + 1], e = p[i + 2] || (closed ? p[1] : c);
+      d += `C${r1(b[0] + (c[0] - a[0]) / 6)} ${r1(b[1] + (c[1] - a[1]) / 6)} ${r1(c[0] - (e[0] - b[0]) / 6)} ${r1(c[1] - (e[1] - b[1]) / 6)} ${r1(c[0])} ${r1(c[1])}`;
+    }
+    return d + (closed ? "Z" : "");
+  };
+
+  // рельеф: холмы, складки и долина Темзы
+  const hills = [[290, 250, 1.05, 230], [720, 170, .75, 170], [1260, 300, 1.1, 260], [990, 760, .95, 210], [420, 820, .7, 190], [1500, 860, .65, 160], [840, 520, .45, 120], [1560, 110, .6, 140], [60, 600, .55, 170]];
+  const riverY = x => 560 + 120 * Math.sin(x / 260 + .6) + 40 * Math.sin(x / 97);
+  const relief = (x, y) => {
+    let v = 0;
+    for (const [hx, hy, a, s] of hills) { const dx = x - hx, dy = y - hy; v += a * Math.exp(-(dx * dx + dy * dy) / (2 * s * s)); }
+    v += .12 * Math.sin(x / 97 + y / 143) + .08 * Math.sin(x / 53 - y / 71) + .05 * Math.sin((x + y) / 37);
+    const dr = y - riverY(x);
+    return v - .7 * Math.exp(-dr * dr / 9800);
+  };
+
+  // горизонтали: marching squares + сшивка отрезков в линии
+  const SEG = [[], [[3, 2]], [[2, 1]], [[3, 1]], [[0, 1]], [[3, 0], [2, 1]], [[0, 2]], [[3, 0]], [[3, 0]], [[0, 2]], [[0, 1], [3, 2]], [[0, 1]], [[3, 1]], [[2, 1]], [[3, 2]], []];
+  const isolines = (f, step, levels) => {
+    const nx = Math.floor(W / step) + 1, ny = Math.floor(H / step) + 1, v = new Float32Array(nx * ny);
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) v[j * nx + i] = f(i * step, j * step);
+    return levels.map(L => {
+      const pos = new Map(), adj = new Map();
+      const key = (i, j, e) => e === 0 ? 2 * (j * nx + i) : e === 2 ? 2 * ((j + 1) * nx + i) : e === 3 ? 2 * (j * nx + i) + 1 : 2 * (j * nx + i + 1) + 1;
+      const point = (i, j, e) => {
+        const [i0, j0, i1, j1] = e === 0 ? [i, j, i + 1, j] : e === 2 ? [i, j + 1, i + 1, j + 1] : e === 3 ? [i, j, i, j + 1] : [i + 1, j, i + 1, j + 1];
+        const a = v[j0 * nx + i0], b = v[j1 * nx + i1], t = (L - a) / (b - a);
+        return [(i0 + (i1 - i0) * t) * step, (j0 + (j1 - j0) * t) * step];
+      };
+      const link = (a, b) => { if (!adj.has(a)) adj.set(a, []); adj.get(a).push(b); };
+      for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) {
+        const c = (v[j * nx + i] > L ? 8 : 0) | (v[j * nx + i + 1] > L ? 4 : 0) | (v[(j + 1) * nx + i + 1] > L ? 2 : 0) | (v[(j + 1) * nx + i] > L ? 1 : 0);
+        for (const [e1, e2] of SEG[c]) {
+          const k1 = key(i, j, e1), k2 = key(i, j, e2);
+          if (!pos.has(k1)) pos.set(k1, point(i, j, e1));
+          if (!pos.has(k2)) pos.set(k2, point(i, j, e2));
+          link(k1, k2); link(k2, k1);
+        }
+      }
+      const seen = new Set(), lines = [];
+      const walk = start => {
+        const out = [start]; seen.add(start);
+        for (let cur = start; ;) {
+          const nb = adj.get(cur).find(n => !seen.has(n));
+          if (nb === undefined) break;
+          out.push(nb); seen.add(nb); cur = nb;
+        }
+        return out.map(k => pos.get(k));
+      };
+      for (const [k, n] of adj) if (n.length === 1 && !seen.has(k)) lines.push({ pts: walk(k), closed: false });
+      for (const k of adj.keys()) if (!seen.has(k)) lines.push({ pts: walk(k), closed: true });
+      return lines;
+    });
+  };
+
+  const world = $("#world"), mapEl = $(".map"), river = $(".river"), target = $(".target");
+  const woodsG = $(".woods"), contoursG = $(".contours"), hamG = $(".hamlets"), routesG = $(".routes"), marksG = $(".marks"), treesG = $(".estate .trees");
+
+  // леса
+  const blob = (cx, cy, r, s) => {
+    const pts = [];
+    for (let i = 0; i < 30; i++) {
+      const a = i / 30 * Math.PI * 2, k = 1 + .2 * Math.sin(3 * a + s) + .1 * Math.sin(5 * a + s * 2.3) + .05 * Math.sin(9 * a + s * 4.1);
+      pts.push([cx + Math.cos(a) * r * k, cy + Math.sin(a) * r * k * .8]);
+    }
+    return curve(pts, true);
+  };
+  [[560, 300, 95, 1], [1130, 690, 85, 2], [240, 880, 110, 3], [1430, 470, 70, 4], [700, 860, 60, 5], [1350, 130, 80, 6]].forEach(([x, y, r, s]) => {
+    const d = blob(x, y, r, s);
+    el("path", { d, class: "wf" }, woodsG);
+    el("path", { d, class: "wt" }, woodsG);
+  });
+
+  // горизонтали через 0,1; каждая пятая — утолщённая
+  const LV = [];
+  for (let k = -6; k <= 16; k++) LV.push(k);
+  const levelEls = isolines(relief, 8, LV.map(k => k / 10)).map((lines, n) =>
+    el("path", { d: lines.map(l => curve(l.pts, l.closed, 2)).join(""), class: LV[n] % 5 === 0 ? "idx" : "lv" }, contoursG));
+
+  // Темза
+  const rp = [];
+  for (let x = -60; x <= 1660; x += 40) rp.push([x, riverY(x)]);
+  river.setAttribute("d", curve(rp, false));
+
+  // деревни
+  [[250, 385], [1180, 560], [620, 620], [1390, 690], [1050, 250]].forEach(([x, y]) => {
+    for (let i = 0; i < 6; i++) el("rect", { x: r1(x + (rnd() - .5) * 44), y: r1(y + (rnd() - .5) * 28), width: r1(5 + rnd() * 5), height: r1(4 + rnd() * 3) }, hamG);
+  });
+
+  // дороги-персонажи, в том же порядке, что и легенда
+  const ROUTES = [
+    { parts: ["s"], pts: [[-40, 430], [180, 400], [400, 470], [600, 640], [810, 740]] },
+    { parts: ["o", "i"], pts: [[1660, 720], [1420, 650], [1200, 580], [990, 520], [780, 430], [600, 260], [520, -40]] },
+    { parts: ["s"], pts: [[1650, 250], [1500, 430], [1300, 540], [1060, 600], [930, 700], [770, 610], [700, 470], [560, 520], [640, 760], [900, 900], [1180, 880], [1470, 840], [1650, 930]] },
+    { parts: ["s"], pts: [[-40, 190], [260, 130], [600, 100], [900, 150], [1200, 70], [1660, 40]] },
+    { parts: ["o", "t"], pts: [[-40, 990], [300, 940], [640, 910], [980, 960], [1300, 1050]] },
+    { parts: ["s"], pts: [[1660, 330], [1460, 390], [1340, 520], [1250, 700], [1270, 880], [1330, 1050]] },
+    { parts: ["o", "d"], pts: [[1660, 190], [1300, 180], [1000, 270], [820, 340], [600, 390], [300, 480], [-40, 530]] },
+    { parts: ["s"], pts: [[560, 1050], [600, 900], [560, 760], [660, 650], [610, 520], [660, 380], [640, -40]] }
+  ];
+  ROUTES.forEach((r, k) => {
+    r.d = curve(r.pts, false);
+    r.g = el("g", { class: `rt r${k + 1}` }, routesG);
+    r.parts.forEach(c => el("path", { d: r.d, class: c }, r.g));
+  });
+  $$(".legend li").forEach(li => {
+    const k = +li.dataset.k, g = el("g", { class: `rt r${k + 1}` }, $(".sw", li));
+    ROUTES[k].parts.forEach(c => el("path", { d: "M3 7H43", class: c }, g));
+    li.addEventListener("pointerenter", () => { mapEl.classList.add("focus"); ROUTES[k].g.classList.add("hot"); });
+    li.addEventListener("pointerleave", () => { mapEl.classList.remove("focus"); ROUTES[k].g.classList.remove("hot"); });
+  });
+
+  // пометки: крестики там, где искали, и обведённое поместье
+  [[1300, 540], [1500, 430], [1470, 840], [1180, 880], [700, 470]].forEach(([x, y]) => {
+    el("path", { d: `M${x - 9} ${y - 8}Q${x} ${y - 1} ${x + 9} ${y + 9}` }, marksG);
+    el("path", { d: `M${x + 8} ${y - 9}Q${x + 1} ${y} ${x - 8} ${y + 8}` }, marksG);
+  });
+  const tg = [];
+  for (let i = 0; i <= 44; i++) {
+    const a = -2.3 + i / 40 * Math.PI * 2, k = 1 + .045 * Math.sin(i * 1.7);
+    tg.push([M[0] + Math.cos(a) * 96 * k, M[1] + Math.sin(a) * 74 * k]);
+  }
+  target.setAttribute("d", curve(tg, false));
+  for (let i = 0; i < 26; i++) {
+    const sx = i % 2 ? 1 : -1;
+    el("circle", { cx: r1(sx * (48 + rnd() * 44)), cy: r1(-44 + rnd() * 100), r: r1(2.6 + rnd() * 1.8) }, treesG);
+  }
+
+  // заголовок не шире листа
+  const h1 = $("h1"), word = $("h1 .word"), inner = $(".hero-inner");
+  const fit = () => {
+    h1.style.fontSize = "";
+    const cs = getComputedStyle(inner), avail = inner.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), w = word.offsetWidth;
+    if (w > avail) h1.style.fontSize = parseFloat(getComputedStyle(h1).fontSize) * avail / w * .98 + "px";
+  };
+  fit();
+  addEventListener("resize", fit);
+
+  // экран 2: слова для «следа»
+  const stEl = $(".statement");
+  stEl.innerHTML = stEl.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(" ");
+
+  const motion = document.documentElement.classList.contains("motion") && window.gsap && window.ScrollTrigger;
+  if (!motion) {
+    document.documentElement.classList.remove("motion");
+    if (document.fonts) document.fonts.ready.then(fit);
+  } else {
+    gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ ignoreMobileResize: true });
+    const dash = p => { const l = p.getTotalLength(); gsap.set(p, { strokeDasharray: l, strokeDashoffset: l }); return p; };
+
+    // дороги прорисовываются через маску, чтобы не ломать их собственный пунктир
+    const defs = $(".map defs");
+    ROUTES.forEach((r, k) => {
+      const m = el("mask", { id: `rm${k}`, maskUnits: "userSpaceOnUse", x: -200, y: -200, width: W + 400, height: H + 400 }, defs);
+      r.mp = dash(el("path", { d: r.d, fill: "none", stroke: "#fff", "stroke-width": 26, "stroke-linecap": "round" }, m));
+      r.g.setAttribute("mask", `url(#rm${k})`);
+    });
+    const marks = $$(".marks path").map(dash);
+    dash(target);
+    dash(river);
+    const arrow = dash($(".note path"));
+
+    // съёмка листа: рамка, рельеф снизу вверх, река, дороги, плоттер пишет название
+    gsap.timeline({ defaults: { ease: "power2.out" } })
+      .from(".neat", { opacity: 0, scale: 1.02, duration: .9 }, 0)
+      .from(levelEls, { opacity: 0, duration: .7, stagger: .045 }, .1)
+      .from(".woods", { opacity: 0, duration: 1 }, .35)
+      .to(river, { strokeDashoffset: 0, duration: 1.5, ease: "power1.inOut" }, .5)
+      .from(".river-label", { opacity: 0, duration: .6 }, 1.8)
+      .from(".hamlets, .estate", { opacity: 0, duration: .7 }, 1)
+      .to(ROUTES.map(r => r.mp), {
+        strokeDashoffset: 0, duration: 1.3, stagger: .12, ease: "power1.inOut",
+        onComplete: () => ROUTES.forEach(r => r.g.removeAttribute("mask"))
+      }, 1.1)
+      .from(".credit", { opacity: 0, y: 8, duration: .6 }, .9)
+      .from("h1 .the", { opacity: 0, duration: .6 }, 1)
+      .set(".plotter", { opacity: 1 }, 1.1)
+      .fromTo(word, { clipPath: "inset(-20% 100% -20% 0%)" }, { clipPath: "inset(-20% 0% -20% 0%)", duration: 1.1, ease: "power1.inOut", clearProps: "clipPath" }, 1.1)
+      .fromTo(".plotter", { x: 0 }, { x: () => word.offsetWidth, duration: 1.1, ease: "power1.inOut" }, 1.1)
+      .to(".plotter", { opacity: 0, duration: .3 }, 2.2)
+      .from(".sub", { opacity: 0, y: 10, duration: .6 }, 1.9)
+      .from(".legend", { opacity: 0, y: 18, duration: .7 }, 2)
+      .from(".legend li", { opacity: 0, x: -10, duration: .4, stagger: .05 }, 2.15)
+      .from(".legend .sw", { scaleX: 0, transformOrigin: "0% 50%", duration: .5, stagger: .05 }, 2.2)
+      .from(".coord, .scalebar", { opacity: 0, duration: .6 }, 2.6)
+      .to(marks, { strokeDashoffset: 0, duration: .22, stagger: .1, ease: "power1.in" }, 2.5)
+      .to(target, { strokeDashoffset: 0, duration: .9, ease: "power2.inOut" }, 3.2)
+      .from(".note", { opacity: 0, x: 10, duration: .4 }, 3.5)
+      .to(arrow, { strokeDashoffset: 0, duration: .5 }, 3.6);
+
+    // скролл: лист закреплён, карта приближается к обведённому поместью,
+    // и становится видно, что под домом
+    const Z = { s: 1, t: 0 };
+    const applyZ = () => {
+      const cx = M[0] + (800 - M[0]) * Z.t, cy = M[1] + (500 - M[1]) * Z.t;
+      world.setAttribute("transform", `translate(${r1(cx - Z.s * M[0])} ${r1(cy - Z.s * M[1])}) scale(${Z.s.toFixed(4)})`);
+    };
+    gsap.timeline({ scrollTrigger: { trigger: ".hero", start: "top top", end: "+=140%", pin: true, scrub: .7, invalidateOnRefresh: true } })
+      .to(".hero-inner", { y: -60, opacity: 0, duration: .3, ease: "power1.in" }, 0)
+      .to(".chrome", { opacity: 0, duration: .2 }, 0)
+      .to(Z, { s: () => innerWidth < 600 ? 2.3 : 3.4, t: 1, duration: 1, ease: "power2.inOut", onUpdate: applyZ }, 0)
+      .to(".routes", { opacity: .3, duration: .4 }, .15)
+      .to(".marks", { opacity: .2, duration: .4 }, .15)
+      .to(".under", { opacity: 1, duration: .25 }, .6)
+      .fromTo(".under text", { opacity: 0 }, { opacity: 1, duration: .2, stagger: .08 }, .72);
+
+    // экран 2: оранжевый след идёт вдоль строки чтения и приводит к находке
+    const intro = $(".intro"), frame = $(".frame"), find = $(".find"), lens = $(".lens");
+    const tp = $(".trail .tp"), head = $(".trail .head"), clipR = $("#tclipr"), words = $$(".statement .w");
+    let G = null;
+    const measure = self => {
+      const ir = intro.getBoundingClientRect(), sr = stEl.getBoundingClientRect(), fr = frame.getBoundingClientRect();
+      const x0 = sr.left - ir.left - (innerWidth < 560 ? 13 : 32), y0 = sr.top - ir.top + 4;
+      const px = fr.left - ir.left + fr.width * .32, py = fr.top - ir.top + fr.height * .42;
+      const y1 = Math.max(y0 + 20, fr.top - ir.top - 90);
+      tp.setAttribute("d", `M${r1(x0)} ${r1(y0)}L${r1(x0)} ${r1(y1)}C${r1(x0)} ${r1(y1 + 70)} ${r1(px)} ${r1(py - 90)} ${r1(px)} ${r1(py)}`);
+      const len = tp.getTotalLength(), lut = [];
+      for (let i = 0; i <= 160; i++) { const q = tp.getPointAtLength(len * i / 160); lut.push([q.x, q.y]); }
+      // строка чтения опускается, если страница кончается раньше, чем след дойдёт до находки
+      const top = self.start + innerHeight, ratio = Math.min(.92, Math.max(.62, (py + 170 + top - ScrollTrigger.maxScroll(window)) / innerHeight));
+      G = { top, ratio, y0, py, lut, w: words.map(w => { const r = w.getBoundingClientRect(); return [w, r.top - ir.top + r.height / 2]; }) };
+    };
+    const update = () => {
+      if (!G) return;
+      const hy = scrollY + innerHeight * G.ratio - G.top, yy = Math.min(Math.max(hy, G.y0), G.py);
+      clipR.setAttribute("height", Math.max(0, yy + 1));
+      let q = G.lut[G.lut.length - 1];
+      for (const p of G.lut) if (p[1] >= yy) { q = p; break; }
+      head.setAttribute("cx", q[0]);
+      head.setAttribute("cy", q[1]);
+      head.style.opacity = hy > G.y0 && hy < G.py ? 1 : 0;
+      for (const [w, y] of G.w) w.classList.toggle("on", y < hy);
+      const r = Math.min(Math.max((hy - G.py) / 160, 0), 1);
+      lens.style.clipPath = `circle(${(r * 120).toFixed(2)}% at 32% 42%)`;
+      find.classList.toggle("open", r > .5);
+    };
+    ScrollTrigger.create({ trigger: intro, start: "top bottom", end: "bottom top", onRefresh: self => { measure(self); update(); }, onUpdate: update });
+    gsap.from(".text p", { opacity: 0, y: 26, duration: .8, stagger: .15, ease: "power2.out", scrollTrigger: { trigger: ".text", start: "top 85%" } });
+
+    ScrollTrigger.refresh();
+    if (document.fonts) document.fonts.ready.then(() => { fit(); ScrollTrigger.refresh(); });
+    addEventListener("load", () => ScrollTrigger.refresh());
+  }
+}
+</script>
+</body>
+</html>
