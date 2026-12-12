@@ -259,8 +259,8 @@ h3 { font: 800 clamp(26px, 3.2vw, 46px)/1.15 var(--f-wide); color: var(--text); 
 .folder-num { align-self: flex-end; font: clamp(90px, 16vw, 200px)/.8 var(--f-serif); color: rgba(29, 25, 18, .18); }
 .stamp {
   position: absolute; right: max(6vw, calc(50% - 420px)); top: 16%;
-  padding: 10px 22px 8px; border: 5px double var(--ox-2); border-radius: 6px;
-  font: 900 clamp(18px, 2.4vw, 32px)/1 var(--f-wide); color: var(--ox-2); text-transform: uppercase; letter-spacing: .06em;
+  padding: 10px 22px 8px; border: 5px double #ef5b60; border-radius: 6px;
+  font: 900 clamp(20px, 2.4vw, 32px)/1 var(--f-wide); color: #ef5b60; text-transform: uppercase; letter-spacing: .06em;
   transform: rotate(-11deg); opacity: .92; z-index: 3;
 }
 html:not(.js-motion) .folder-front { display: none; }
