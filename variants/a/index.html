@@ -43,14 +43,14 @@
   .front { min-height: 100vh; padding: 0 var(--pad) 40px; display: flex; flex-direction: column; }
   .mast { display: flex; align-items: stretch; gap: 0; margin: 0 calc(var(--pad) * -1); border-bottom: 4px solid var(--ink); }
   .mast-logo { background: var(--red); color: #fff; padding: 14px var(--pad) 10px; font: 700 clamp(30px, 4.4vw, 58px)/.9 var(--f-head); text-transform: uppercase; letter-spacing: -.01em; }
-  .mast-logo small { display: block; font-size: .32em; letter-spacing: .4em; margin-bottom: 4px; }
+  .mast-logo small { display: block; font-size: max(12px, .32em); letter-spacing: .4em; margin-bottom: 4px; }
   .mast-meta { flex: 1; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px var(--pad); font: 14px/1.35 var(--f-body); }
   .mast-meta b { display: block; font: 700 15px var(--f-head); text-transform: uppercase; letter-spacing: .04em; }
   .price { flex: none; width: 66px; height: 66px; border-radius: 50%; border: 3px solid var(--ink); display: grid; place-items: center; font: 700 22px/1 var(--f-head); }
 
   .kicker { display: flex; align-items: center; gap: 14px; margin-top: 18px; }
-  .kicker .ex { background: var(--ink); color: var(--hl); padding: 6px 12px 4px; font: 700 18px/1 var(--f-head); text-transform: uppercase; letter-spacing: .06em; }
-  .kicker .by { font: 800 clamp(11px, 1vw, 14px)/1.2 var(--f-wide); letter-spacing: .2em; text-transform: uppercase; }
+  .kicker .ex { background: var(--ink); color: var(--hl); padding: 8px 14px 6px; font: 700 18px/1 var(--f-head); text-transform: uppercase; letter-spacing: .06em; }
+  .kicker .by { font: 800 clamp(12px, 1vw, 14px)/1.2 var(--f-wide); letter-spacing: .2em; text-transform: uppercase; }
   .kicker .by b { color: var(--red); }
 
   .head { margin-top: 6px; font: 700 clamp(48px, 12vw, 190px)/.86 var(--f-head); text-transform: uppercase; letter-spacing: -.02em; white-space: nowrap; }
@@ -66,7 +66,7 @@
     -webkit-mask: radial-gradient(circle, #000 calc(var(--d) * .5), transparent calc(var(--d) * .5 + .6px)) 0 0 / 6px 6px;
             mask: radial-gradient(circle, #000 calc(var(--d) * .5), transparent calc(var(--d) * .5 + .6px)) 0 0 / 6px 6px; }
   html:not(.motion) .photo .dots { display: none; }
-  .photo figcaption { position: absolute; left: 0; bottom: 0; background: var(--paper); padding: 6px 12px 4px 0; font: italic 14px var(--f-body); }
+  .photo figcaption { position: absolute; left: 0; bottom: 0; background: var(--paper); padding: 7px 12px 6px 10px; font: italic 14px var(--f-body); }
   .ring { position: absolute; left: 63%; top: 6%; width: 22%; height: 46%; overflow: visible; }
   .ring ellipse, .arrow path { fill: none; stroke: var(--red); stroke-width: 4; stroke-linecap: round; }
   .photo .note { position: absolute; left: 40%; top: 2%; font: 700 clamp(26px, 2.6vw, 36px)/1 var(--f-hand); color: var(--red); transform: rotate(-6deg); background: rgba(235, 234, 228, .88); padding: 0 8px; }
