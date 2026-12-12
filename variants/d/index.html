@@ -6,140 +6,16 @@
 <title>Джентльмены — вариант D: олд мани</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Unbounded:wght@800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Courier+Prime:wght@400;700&family=Unbounded:wght@800&display=swap" rel="stylesheet">
 <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>
-<style>
-  /* Вариант D — «олд мани» в тёмных тонах.
-     Старый альбом с тёмными страницами: слепое тиснение, как на коже переплёта,
-     снимок в уголках под калькой, подписи белыми чернилами, зелёный бархат. */
-  :root {
-    --page: #121a26;
-    --ivory: #ece5d6;
-    --ivory-2: #b8b3a8;
-    --white: #f4f0e8;
-    --green: #23432f;
-    --sage: #9fbfad;
-    --f-serif: "Cormorant Garamond", "Times New Roman", serif;
-    --f-wide: "Unbounded", "Arial Black", sans-serif;
-    --f-hand: "Caveat", cursive;
-    --pad: clamp(22px, 5vw, 76px);
-  }
-  * { box-sizing: border-box; min-width: 0; }
-  html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
-  body {
-    margin: 0; color: var(--ivory); font: 500 20px/1.55 var(--f-serif); overflow-x: clip;
-    background-color: var(--page);
-    background-image:
-      repeating-linear-gradient(0deg, rgba(236, 229, 214, .022) 0 1px, transparent 1px 3px),
-      repeating-linear-gradient(90deg, rgba(236, 229, 214, .016) 0 1px, transparent 1px 4px);
-  }
-  p, h1, figure, ul { margin: 0; }
-  img { display: block; max-width: 100%; }
-
-  .switch { position: fixed; z-index: 50; right: 12px; bottom: 12px; display: flex; gap: 6px; font: 600 15px var(--f-serif); }
-  .switch a { padding: 7px 12px; background: var(--ivory); color: var(--page); text-decoration: none; border-radius: 2px; }
-  .switch a[aria-current] { background: var(--sage); }
-
-  /* закладка-лента: растёт по мере чтения */
-  .ribbon { position: fixed; z-index: 40; top: 0; right: clamp(8px, 3vw, 44px); width: 22px; height: 64px; background: linear-gradient(90deg, #1b3527, #3f6d55 45%, #1b3527); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 12px), 0 100%); pointer-events: none; }
-  html:not(.motion) .ribbon { display: none; }
-
-  /* ---------- экран 1: страница альбома ---------- */
-  .hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; padding: clamp(26px, 5vh, 56px) var(--pad) clamp(28px, 5vh, 48px); text-align: center; }
-  .seal { width: clamp(96px, 8vw, 120px); height: auto; overflow: visible; }
-  .e-shadow { color: rgba(0, 0, 0, .6); }
-  .e-light { color: rgba(255, 255, 255, .22); }
-  .e-base { color: #19243a; }
-  .credit { margin-top: 14px; font: 800 clamp(11px, .9vw, 13px)/1.2 var(--f-wide); letter-spacing: .32em; text-transform: uppercase; }
-  .credit b { font-weight: 800; color: var(--sage); }
-  h1 { margin-top: 10px; font: 500 clamp(46px, 8vw, 128px)/.95 var(--f-serif); letter-spacing: .06em; text-transform: uppercase; }
-  h1 .the { display: block; font: italic 400 clamp(16px, 2.4vw, 38px)/1 var(--f-serif); letter-spacing: .02em; text-transform: none; margin-bottom: .06em; }
-  h1 .word { display: inline-block; white-space: nowrap; }
-  h1 .l { display: inline-block; }
-  .sub { margin-top: 10px; font: italic 400 clamp(21px, 2vw, 28px)/1.3 var(--f-serif); color: var(--ivory-2); }
-
-  .gallery { flex: 1; width: 100%; max-width: 1240px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: clamp(24px, 4vw, 64px); margin-top: clamp(18px, 4vh, 44px); }
-  .cast { list-style: none; padding: 0; display: grid; gap: 14px; }
-  .cast.left { text-align: right; }
-  .cast.right { text-align: left; }
-  .cast li { font-size: clamp(18px, 1.5vw, 22px); line-height: 1.15; }
-  .cast .nm { position: relative; display: inline-block; }
-  .cast em { display: block; font-style: italic; font-weight: 400; font-size: .9em; color: var(--ivory-2); }
-  .note { position: absolute; right: calc(100% + 10px); top: 50%; display: flex; align-items: center; gap: 4px; font: 700 24px/1 var(--f-hand); color: var(--white); white-space: nowrap; transform: translateY(-50%) rotate(-3deg); }
-  .note svg { width: 34px; height: 14px; overflow: visible; }
-  .note path { fill: none; stroke: var(--white); stroke-width: 2; stroke-linecap: round; }
-
-  .print-wrap { position: relative; width: min(620px, 46vw, calc((100vh - 400px) * 1.62)); transform: rotate(-.6deg); filter: drop-shadow(0 14px 26px rgba(0, 0, 0, .55)); }
-  .print { background: var(--white); padding: clamp(10px, 1.2vw, 16px); }
-  .photo { width: 100%; aspect-ratio: 16 / 9.4; object-fit: cover; filter: grayscale(1) sepia(.14) contrast(1.06); }
-  .corner { position: absolute; z-index: 2; width: clamp(26px, 2.6vw, 38px); aspect-ratio: 1; background: linear-gradient(135deg, #2b3446, #0a0e15 60%); }
-  .corner.tl { left: -7px; top: -7px; clip-path: polygon(0 0, 100% 0, 0 100%); transform-origin: 0 0; }
-  .corner.tr { right: -7px; top: -7px; clip-path: polygon(0 0, 100% 0, 100% 100%); transform-origin: 100% 0; }
-  .corner.bl { left: -7px; bottom: -7px; clip-path: polygon(0 0, 100% 100%, 0 100%); transform-origin: 0 100%; }
-  .corner.br { right: -7px; bottom: -7px; clip-path: polygon(100% 0, 100% 100%, 0 100%); transform-origin: 100% 100%; }
-  .glassine {
-    position: absolute; z-index: 3; inset: -10px; transform-origin: 50% 0;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .05' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"), rgba(236, 232, 224, .5);
-    -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
-    border: 1px solid rgba(255, 255, 255, .35);
-  }
-  html:not(.motion) .glassine { display: none; }
-
-  /* ---------- экран 2: фамильная вещь под бархатом ---------- */
-  .intro { position: relative; padding: clamp(90px, 14vh, 160px) var(--pad) clamp(110px, 16vh, 170px); }
-  .rule { display: flex; align-items: center; justify-content: center; gap: 14px; }
-  .rule i { width: min(160px, 24vw); height: 1px; background: var(--ivory-2); }
-  .rule b { width: 9px; height: 9px; border: 1px solid var(--ivory-2); transform: rotate(45deg); }
-  .statement { max-width: 30ch; margin: 34px auto 0; text-align: center; font: italic 400 clamp(30px, 3.6vw, 52px)/1.22 var(--f-serif); }
-  .statement .w { display: inline-block; }
-  .intro-grid { max-width: 1120px; margin: clamp(70px, 11vh, 120px) auto 0; display: grid; grid-template-columns: 5fr 6fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
-  .vitrine { position: relative; overflow: hidden; padding: 12px; background: var(--white); box-shadow: 0 16px 32px rgba(0, 0, 0, .5); }
-  .vitrine img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
-  .velvet {
-    position: absolute; inset: 0; border-radius: 0 12px 12px 0; transform-origin: 0 50%;
-    background:
-      radial-gradient(130% 90% at 25% 15%, rgba(255, 255, 255, .13), transparent 55%),
-      radial-gradient(120% 120% at 85% 95%, rgba(0, 0, 0, .38), transparent 60%),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-      var(--green);
-  }
-  html:not(.motion) .velvet { display: none; }
-  .heirloom figcaption { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
-  .plate { font: 500 19px/1.2 var(--f-serif); font-variant: small-caps; letter-spacing: .06em; color: var(--ivory-2); }
-  .note2 { font: 700 27px/1 var(--f-hand); color: var(--white); transform: rotate(-2deg); }
-  .text p { max-width: 54ch; font-size: clamp(19px, 1.45vw, 22px); line-height: 1.6; }
-  .text p + p { margin-top: 16px; }
-  .text p:first-child::first-letter { float: left; font: 600 4.1em/.8 var(--f-serif); margin: .06em .1em 0 0; color: var(--sage); }
-
-  @media (max-width: 1200px) and (min-width: 861px) {
-    .cast li.fl { margin-bottom: 30px; }
-    .note { right: 0; top: calc(100% + 1.25em); font-size: 21px; transform: rotate(-2deg); }
-    .note svg { width: 22px; transform: rotate(-90deg); }
-  }
-  @media (max-width: 860px) {
-    .hero { min-height: 0; }
-    .gallery { grid-template-columns: 1fr 1fr; grid-template-areas: "photo photo" "left right"; gap: 30px 18px; align-items: start; }
-    .print-wrap { grid-area: photo; justify-self: center; width: 100%; max-width: 560px; }
-    .cast.left { grid-area: left; text-align: left; }
-    .cast.right { grid-area: right; }
-    .cast li.fl { margin-bottom: 30px; }
-    .note { right: auto; left: 0; top: calc(100% + 1.25em); flex-direction: row-reverse; font-size: 21px; transform: rotate(-2deg); }
-    .note svg { width: 22px; transform: rotate(-90deg); }
-    .intro-grid { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 560px) {
-    .ribbon { width: 14px; right: 6px; }
-    .cast li { font-size: 17px; }
-    .gallery { gap: 26px 14px; }
-  }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <nav class="switch" aria-label="Варианты"><a href="../a/">A</a><a href="../b/">B</a><a href="../c/">C</a><a href="../d/" aria-current="page">D</a><a href="../../">Сайт</a></nav>
 <i class="ribbon" aria-hidden="true"></i>
 
 <!-- ЭКРАН 1 -->
-<section class="hero">
+<section class="hero" id="top">
   <svg class="seal" viewBox="0 0 160 200" aria-hidden="true">
     <defs>
       <g id="sealArt">
@@ -198,105 +74,520 @@
   </div>
 </section>
 
+
+<!-- ===================== ГЛАВА I ===================== -->
+<section class="opener" id="ch1" data-n="I" data-title="Сценарий Флетчера">
+  <svg class="emb" viewBox="0 0 400 220" aria-hidden="true">
+    <defs><g id="op1"><text x="200" y="196" text-anchor="middle" fill="currentColor" font-family="Cormorant Garamond, serif" font-size="230" font-weight="500">I</text></g></defs>
+    <use href="#op1" class="e-shadow" filter="url(#soft)"/><use href="#op1" class="e-light"/><use href="#op1" class="e-base"/>
+  </svg>
+  <p class="op-kicker">Глава первая</p>
+  <h2>Сценарий Флетчера</h2>
+  <i class="op-rule" aria-hidden="true"></i>
+</section>
+
+<section class="blk" data-n="I">
+  <div class="wrap">
+    <p class="statement">Вся история — это сценарий, который частный детектив Флетчер пытается продать за двадцать миллионов фунтов.</p>
+    <p class="after">И рассказывает он её совсем не по порядку.</p>
+  </div>
+</section>
+
+<section class="board" id="board" data-n="I">
+  <div class="board-pin">
+    <p class="board-lab"><span class="l1">Сцены в <b>хронологическом</b> порядке</span><span class="l2">А теперь — нитка Флетчера: <b>в каком порядке он их рассказывает</b></span></p>
+    <div class="prints">
+      <figure class="pc" data-c="0" data-f="1"><img src="https://image.tmdb.org/t/p/w500/zPjaP2Ok9XWcJbNcVSDLXuGQOnG.jpg" alt=""><figcaption><i>Сцена 1</i>Король джунглей</figcaption><span class="pc-f">2</span></figure>
+      <figure class="pc" data-c="1" data-f="8"><img src="https://image.tmdb.org/t/p/w500/yNoh53V5tgPJOZSpMl80Lm3lrlh.jpg" alt=""><figcaption><i>Сцена 2</i>Обида главреда</figcaption><span class="pc-f">9</span></figure>
+      <figure class="pc" data-c="2" data-f="2"><img src="https://image.tmdb.org/t/p/w500/iZo7QLfjdDl1c62YdvBcVwp9PLE.jpg" alt=""><figcaption><i>Сцена 3</i>400 миллионов</figcaption><span class="pc-f">3</span></figure>
+      <figure class="pc" data-c="3" data-f="3"><img src="https://image.tmdb.org/t/p/w500/uZ4ZBgsPsYjd0hbP3QMBBJgKexS.jpg" alt=""><figcaption><i>Сцена 4</i>«Я хочу купить»</figcaption><span class="pc-f">4</span></figure>
+      <figure class="pc" data-c="4" data-f="6"><img src="https://image.tmdb.org/t/p/w500/80dORlIfiNfqjOTEUEYYe0KIOgs.jpg" alt=""><figcaption><i>Сцена 5</i>Чай с лордом</figcaption><span class="pc-f">7</span></figure>
+      <figure class="pc" data-c="5" data-f="5"><img src="https://image.tmdb.org/t/p/w500/e87QYSgFOc1MA3pHGI8v2xcfo1D.jpg" alt=""><figcaption><i>Сцена 6</i>Набег на ферму</figcaption><span class="pc-f">6</span></figure>
+      <figure class="pc" data-c="6" data-f="7"><img src="https://image.tmdb.org/t/p/w500/3u0tIxR2dDG28R5NpjpTqP67Utz.jpg" alt=""><figcaption><i>Сцена 7</i>Парни Тренера</figcaption><span class="pc-f">8</span></figure>
+      <figure class="pc" data-c="7" data-f="9"><img src="https://image.tmdb.org/t/p/w500/9Qfawg9WT3cSbBXQgDRuWbYS9lj.jpg" alt=""><figcaption><i>Сцена 8</i>Долг платежом</figcaption><span class="pc-f">10</span></figure>
+      <figure class="pc" data-c="8" data-f="4"><img src="https://image.tmdb.org/t/p/w500/bTRQ0EdIwNTiRZWlrRhXJvqIZZu.jpg" alt=""><figcaption><i>Сцена 9</i>Королева</figcaption><span class="pc-f">5</span></figure>
+      <figure class="pc" data-c="9" data-f="0"><img src="https://image.tmdb.org/t/p/w500/1uZIkohvYHalbUMFz4HVGs2ePob.jpg" alt=""><figcaption><i>Сцена 10</i>«Хотите сценарий?»</figcaption><span class="pc-f">1</span></figure>
+    </div>
+  </div>
+</section>
+
+<section class="blk acts" data-n="I">
+  <div class="wrap acts-grid">
+    <figure class="leaf">
+      <div class="leaf-page">
+        <p class="sp-num">47.</p>
+        <p class="sp-head">ИНТ. КУХНЯ РЭЙМОНДА — НОЧЬ</p>
+        <p class="sp-act">Флетчер расхаживает по кухне с чужим виски в руке.</p>
+        <p class="sp-char">ФЛЕТЧЕР</p>
+        <p class="sp-line"><span class="strike">И тут наш герой в одиночку раскидывает дюжину громил, не пролив ни капли чая.</span></p>
+        <p class="fix">Не было такого. — Р.</p>
+        <p class="sp-char">ФЛЕТЧЕР</p>
+        <p class="sp-line"><span class="strike">Ладно. Полдюжины.</span></p>
+        <p class="fix">Двое. И чай остыл.</p>
+      </div>
+      <figcaption>Так мог бы выглядеть черновик Флетчера после правок Рэймонда — наша иллюстрация</figcaption>
+    </figure>
+    <div class="acts-text">
+      <p class="statement left">Что даёт рассказ «с чужих слов»?</p>
+      <p class="lead">Флетчер — ненадёжный рассказчик. Он приукрашивает, забегает вперёд и предлагает «вариант для кино», а Рэймонд то и дело его поправляет. Одна и та же сцена может прозвучать дважды — в версии Флетчера и в версии того, кто там был на самом деле.</p>
+      <p class="lead">Зритель всё время знает чуть больше героев и чуть меньше рассказчика. Поэтому каждый новый поворот работает как разоблачение — и как шутка над самим жанром гангстерского кино.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ring-sec" id="ring" data-n="I">
+  <div class="ring-pin">
+    <p class="kick ring-kick">Интересный факт</p>
+    <p class="ring-cap l"><b>Пролог: дом Рэймонда</b>Флетчер предлагает сценарий</p>
+    <div class="ring-stage">
+      <svg class="ring-svg" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40"/><circle class="ink" cx="50" cy="50" r="40" transform="rotate(-90 50 50)" pathLength="1"/></svg>
+      <figure class="rf key start"><img src="https://image.tmdb.org/t/p/w500/1uZIkohvYHalbUMFz4HVGs2ePob.jpg" alt=""><figcaption>Пролог</figcaption></figure>
+      <figure class="rf"><img src="https://image.tmdb.org/t/p/w300/5HXsuPQrDphfAbXjxW2zp8YC41U.jpg" alt=""></figure>
+      <figure class="rf"><img src="https://image.tmdb.org/t/p/w300/yIIAEvip7BV3ghMuaLKQHKSfsML.jpg" alt=""></figure>
+      <figure class="rf"><img src="https://image.tmdb.org/t/p/w300/91XXLh6iY3IQkjUH7rQBKX8hXCq.jpg" alt=""></figure>
+      <figure class="rf"><img src="https://image.tmdb.org/t/p/w300/2HQmwf7WuC1QKBRE50LMrzmqkId.jpg" alt=""></figure>
+      <figure class="rf"><img src="https://image.tmdb.org/t/p/w300/e87QYSgFOc1MA3pHGI8v2xcfo1D.jpg" alt=""></figure>
+      <figure class="rf"><img src="https://image.tmdb.org/t/p/w300/8l2DxP39kRDcMN5rZrG1cG7tZ0n.jpg" alt=""></figure>
+      <figure class="rf"><img src="https://image.tmdb.org/t/p/w300/w7WbNdzM9inOpNtz0djPCsxGbXt.jpg" alt=""></figure>
+      <figure class="rf"><img src="https://image.tmdb.org/t/p/w300/lA4TEvLT0dJY6fGMfLitD9MGvmC.jpg" alt=""></figure>
+      <figure class="rf"><img src="https://image.tmdb.org/t/p/w300/xLDtRQEZ1wKapanDP62Yiz6FM5r.jpg" alt=""></figure>
+      <figure class="rf"><img src="https://image.tmdb.org/t/p/w300/9Qfawg9WT3cSbBXQgDRuWbYS9lj.jpg" alt=""></figure>
+      <figure class="rf"><img src="https://image.tmdb.org/t/p/w300/yNoh53V5tgPJOZSpMl80Lm3lrlh.jpg" alt=""></figure>
+      <figure class="rf"><img src="https://image.tmdb.org/t/p/w300/80dORlIfiNfqjOTEUEYYe0KIOgs.jpg" alt=""></figure>
+      <figure class="rf"><img src="https://image.tmdb.org/t/p/w300/bTRQ0EdIwNTiRZWlrRhXJvqIZZu.jpg" alt=""></figure>
+      <figure class="rf"><img src="https://image.tmdb.org/t/p/w300/3u0tIxR2dDG28R5NpjpTqP67Utz.jpg" alt=""></figure>
+      <figure class="rf key end"><img src="https://image.tmdb.org/t/p/w500/iZo7QLfjdDl1c62YdvBcVwp9PLE.jpg" alt=""><figcaption>Эпилог</figcaption></figure>
+      <p class="ring-mid">Фильм начинается и заканчивается одинаково — питчем сценария. Меняется только слушатель.</p>
+      <p class="ring-done" aria-hidden="true">Круг замкнулся</p>
+    </div>
+    <p class="ring-cap r"><b>Эпилог: офис Miramax</b>Флетчер предлагает сценарий снова</p>
+  </div>
+</section>
+
+<section class="blk ring-after" data-n="I">
+  <div class="wrap">
+    <h3 class="h3">Приём «кольцо»</h3>
+    <p class="lead">Кольцевая композиция — когда история начинается и заканчивается одним и тем же образом или ситуацией. Круг замыкается, и финал переосмысляет всё, что зритель увидел в начале.</p>
+    <aside class="calling">
+      <p class="c-h">Шутка с двойным дном</p>
+      <p>Флетчер несёт свой сценарий в Miramax — и именно Miramax продюсировала самих «Джентльменов».</p>
+    </aside>
+  </div>
+</section>
+
+<!-- ===================== ГЛАВА II ===================== -->
+<section class="opener" id="ch2" data-n="II" data-title="Диалоги и сленг">
+  <svg class="emb" viewBox="0 0 400 220" aria-hidden="true">
+    <defs><g id="op2"><text x="200" y="196" text-anchor="middle" fill="currentColor" font-family="Cormorant Garamond, serif" font-size="230" font-weight="500">II</text></g></defs>
+    <use href="#op2" class="e-shadow" filter="url(#soft)"/><use href="#op2" class="e-light"/><use href="#op2" class="e-base"/>
+  </svg>
+  <p class="op-kicker">Глава вторая</p>
+  <h2>Диалоги и сленг</h2>
+  <i class="op-rule" aria-hidden="true"></i>
+</section>
+
+<section class="blk" data-n="II">
+  <div class="wrap">
+    <p class="statement">У Ричи угрозы звучат вежливо, а вежливость звучит как угроза.</p>
+    <p class="after">Это и есть фирменный ритм его фильмов.</p>
+    <div class="two right">
+      <p class="lead">«Джентльмены» — гангстерский фильм, в котором разговоры напряжённее перестрелок. Самая длинная сцена — не погоня, а вечер на кухне Рэймонда, где Флетчер под виски пересказывает свой сценарий и торгуется за каждую сцену.</p>
+    </div>
+  </div>
+</section>
+
+<section class="subs" id="subs" data-n="II">
+  <div class="subs-pin">
+    <figure class="kitchen">
+      <div class="kitchen-in"><img src="https://image.tmdb.org/t/p/w1280/1uZIkohvYHalbUMFz4HVGs2ePob.jpg" alt="Флетчер и Рэймонд на кухне у Рэймонда"></div>
+      <figcaption>Завязка: разговор на кухне, в пересказе</figcaption>
+    </figure>
+    <ol class="lines">
+      <li data-focus="80% 40%"><b>Флетчер</b>Я написал сценарий, Рэймонд. Про вас и вашего босса.</li>
+      <li data-focus="22% 40%"><b>Рэймонд</b>Сценарий. И во сколько ты оцениваешь этот шедевр?</li>
+      <li data-focus="80% 40%"><b>Флетчер</b>Двадцать миллионов. Фунтов, разумеется.</li>
+      <li data-focus="22% 40%"><b>Рэймонд</b>Ты пришёл в мой дом, чтобы шантажировать меня?</li>
+      <li data-focus="80% 40%"><b>Флетчер</b>Ну что вы. Я пришёл продать вам права на экранизацию.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="blk" data-n="II">
+  <div class="wrap">
+    <div class="two" style="margin-top:0">
+      <p class="lead">Флетчер говорит как режиссёр: «тут камера отъезжает», «а здесь крупный план». Рэймонд отвечает коротко и сухо. На этом контрасте — болтливый шантажист против невозмутимого «секретаря» — держится весь фильм.</p>
+      <p class="lead">Ричи не торопит сцены: пауза, глоток, ещё одна реплика. Напряжение растёт не от действия, а от того, что оба собеседника понимают — один неверный ответ, и разговор закончится иначе.</p>
+    </div>
+  </div>
+</section>
+
+<section class="blk tap" id="tap" data-n="II">
+  <div class="wrap tap-grid">
+    <div class="watch-wrap">
+      <svg class="watch" viewBox="-110 -130 220 240" aria-hidden="true">
+        <rect class="crown" x="-12" y="-128" width="24" height="18" rx="4"/>
+        <circle class="crown" cx="0" cy="-104" r="9" fill="none"/>
+        <circle class="case" r="100"/>
+        <circle class="face" r="88"/>
+        <g class="ticks"></g>
+        <line class="hand-m" x1="0" y1="10" x2="0" y2="-58"/>
+        <line class="hand-s" x1="0" y1="16" x2="0" y2="-76"/>
+        <circle r="4" fill="#1c2230"/>
+      </svg>
+      <p class="watch-cap">Запись № 7, спортзал</p>
+    </div>
+    <div>
+      <p class="proto-h">Расшифровка разговора. Сцена в пересказе</p>
+      <ol class="proto">
+        <li><time>00:04</time><b>Тренер</b><span>Мои парни залезли на вашу ферму. Я пришёл это уладить.</span></li>
+        <li><time>00:11</time><b>Рэймонд</b><span>Уладить? Они выложили это в интернет. С музыкой.</span></li>
+        <li><time>00:19</time><b>Тренер</b><span>Молодёжь. Им слава важнее мозгов.</span></li>
+        <li><time>00:26</time><b>Рэймонд</b><span>Тогда долг теперь на тебе.</span></li>
+        <li><time>00:31</time><b>Тренер</b><span>Понял. Отработаю.</span></li>
+        <li><time>00:35</time><b>Рэймонд</b><span>Отработаешь.</span></li>
+      </ol>
+      <p class="proto-note">Тренер приходит к Рэймонду извиняться за своих учеников — и сам того не зная, становится частью большой игры.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slang" id="slang" data-n="II">
+  <div class="slang-pin">
+    <div>
+      <h3 class="h3">Словарь джентльмена</h3>
+      <p class="kick" style="margin-top:12px">Визитницу перебирают при прокрутке</p>
+      <p class="slang-count"><span class="cur">1</span> / 6</p>
+    </div>
+    <div class="tray">
+      <div class="cards">
+        <article class="ccard"><p class="w">Toff</p><p class="pr">тофф</p><p class="m">Аристократ, сноб</p><p class="d">Рабочее название фильма — «Toff Guys». Именно «тоффы» сдают Микки землю под фермы.</p></article>
+        <article class="ccard"><p class="w">Gaff</p><p class="pr">гаф</p><p class="m">Дом, жилище</p><p class="d">Именно в «гаф» Рэймонда Флетчер является без приглашения — со сценарием и чужим виски.</p></article>
+        <article class="ccard"><p class="w">Geezer</p><p class="pr">гизер</p><p class="m">Мужик, тип</p><p class="d">Лондонское словечко для «своего парня» — с уважением или с опаской.</p></article>
+        <article class="ccard"><p class="w">Guv'nor</p><p class="pr">гавнер</p><p class="m">Начальник, босс</p><p class="d">Тот, кто платит и решает. В фильме за это звание борются все.</p></article>
+        <article class="ccard"><p class="w">Bruv</p><p class="pr">брав</p><p class="m">Братан</p><p class="d">Сокращение от brother — так общаются ученики Тренера.</p></article>
+        <article class="ccard"><p class="w">Quid</p><p class="pr">квид</p><p class="m">Фунт стерлингов</p><p class="d">Двадцать миллионов «квидов» — столько просит Флетчер за молчание.</p></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="code" data-n="II">
+  <div class="wrap blk" style="padding-bottom:0">
+    <p class="statement">Джентльменский кодекс: сначала чай, потом пистолет.</p>
+    <div class="two">
+      <p class="lead">Насилие у Ричи почти всегда обставлено церемонией. Переговоры идут за накрытым столом, угрозы — между светскими фразами, а самые жёсткие решения принимают люди в твиде и кашемире.</p>
+      <p class="lead">Эта театральность и делает сцены смешными: герои ведут себя как английские лорды, хотя делят чужой бизнес. Чем вежливее разговор — тем ближе выстрел.</p>
+    </div>
+  </div>
+  <div class="tea" id="tea">
+    <div class="tea-pin">
+      <figure class="tea-print">
+        <div class="tea-in"><img src="https://image.tmdb.org/t/p/w1280/80dORlIfiNfqjOTEUEYYe0KIOgs.jpg" alt="Микки Пирсон наставляет пистолет на лорда Джорджа за чайным столом" loading="lazy"></div>
+        <p class="tea-cap one" aria-hidden="true">сначала чай…</p>
+        <p class="tea-cap two" aria-hidden="true">…потом пистолет</p>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ГЛАВА III ===================== -->
+<section class="opener" id="ch3" data-n="III" data-title="Яркие персонажи">
+  <svg class="emb" viewBox="0 0 400 220" aria-hidden="true">
+    <defs><g id="op3"><text x="200" y="196" text-anchor="middle" fill="currentColor" font-family="Cormorant Garamond, serif" font-size="230" font-weight="500">III</text></g></defs>
+    <use href="#op3" class="e-shadow" filter="url(#soft)"/><use href="#op3" class="e-light"/><use href="#op3" class="e-base"/>
+  </svg>
+  <p class="op-kicker">Глава третья</p>
+  <h2>Яркие персонажи</h2>
+  <i class="op-rule" aria-hidden="true"></i>
+</section>
+
+<section class="blk quote" data-n="III">
+  <div class="wrap">
+    <p class="kick">Главное правило Микки Пирсона</p>
+    <blockquote>Чтобы быть королём джунглей, мало вести себя как король. Нужно быть королём.</blockquote>
+    <cite>Микки Пирсон</cite>
+    <p class="after">Дальше — расстановка фигур на доске Флетчера.</p>
+  </div>
+</section>
+
+<section class="blk char" data-n="III">
+  <div class="wrap char-grid">
+    <div class="album">
+      <figure class="snap"><img src="https://image.tmdb.org/t/p/w780/zPjaP2Ok9XWcJbNcVSDLXuGQOnG.jpg" alt="" loading="lazy" style="object-position:50% 25%"><i></i><i></i></figure>
+      <figure class="snap"><img src="https://image.tmdb.org/t/p/w780/5HXsuPQrDphfAbXjxW2zp8YC41U.jpg" alt="" loading="lazy"><i></i><i></i></figure>
+      <figure class="snap"><img src="https://image.tmdb.org/t/p/w780/2HQmwf7WuC1QKBRE50LMrzmqkId.jpg" alt="" loading="lazy"><i></i><i></i></figure>
+    </div>
+    <article class="dossier">
+      <span class="piece emb-text" aria-hidden="true">♚&#xFE0E;</span>
+      <p class="move"><b>Король.</b> Главная фигура: всё на доске крутится вокруг него.</p>
+      <p class="role">Бизнесмен, «король джунглей»</p>
+      <h3><span class="nm-first">Микки</span><span class="nm-last">Пирсон</span><span class="nm-as">Мэттью Макконахи</span></h3>
+      <p class="desc">Американец, приехавший в Оксфорд по стипендии и быстро понявший, что собственный бизнес выгоднее учёбы. Свою империю Микки построил под землёй — буквально: фермы спрятаны в поместьях обедневших аристократов, которым нужны деньги на содержание замков. Теперь он хочет уйти на покой и продать бизнес за 400 миллионов долларов. Но стоит королю показать слабость, как джунгли просыпаются.</p>
+      <div class="fact"><p class="fact-h">Интересный факт</p><p>Рабочее название фильма — «Toff Guys», то есть «Парни-аристократы». Это прямой намёк на сделку Микки со старой английской знатью.</p></div>
+    </article>
+  </div>
+</section>
+
+<section class="blk char flip" data-n="III">
+  <div class="wrap char-grid">
+    <div class="album">
+      <figure class="snap"><img src="https://image.tmdb.org/t/p/w1280/1uZIkohvYHalbUMFz4HVGs2ePob.jpg" alt="" loading="lazy" style="object-position:20% 45%"><i></i><i></i></figure>
+      <figure class="snap"><img src="https://image.tmdb.org/t/p/w780/4UPB1MBeYOz5MyRjw86nUVt9nlc.jpg" alt="" loading="lazy" style="object-position:50% 22%"><i></i><i></i></figure>
+      <figure class="snap"><img src="https://image.tmdb.org/t/p/w780/9Qfawg9WT3cSbBXQgDRuWbYS9lj.jpg" alt="" loading="lazy"><i></i><i></i></figure>
+      <p class="snote" aria-hidden="true">очки — для<br>солидности</p>
+    </div>
+    <article class="dossier">
+      <span class="piece emb-text" aria-hidden="true">♜&#xFE0E;</span>
+      <p class="move"><b>Ладья.</b> Стоит рядом с королём и прикрывает его — в шахматах это называется рокировкой.</p>
+      <p class="role">Правая рука Микки, решатель проблем</p>
+      <h3><span class="nm-first">Рэймонд</span><span class="nm-last">Смит</span><span class="nm-as">Чарли Ханнэм</span></h3>
+      <p class="desc">Очки, кардиган, идеальная выдержка — Рэймонд больше похож на дворецкого, чем на гангстера. Он решает проблемы Микки тихо и методично: выслушивает, записывает, а потом действует так, что вопросов больше ни у кого не остаётся. Именно ему Флетчер приносит свой сценарий — и именно его хладнокровие держит весь фильм.</p>
+      <div class="fact"><p class="fact-h">Интересный факт</p><p>Чарли Ханнэм уже работал с Ричи — в «Мече короля Артура» (2017) он сыграл самого Артура.</p></div>
+    </article>
+  </div>
+</section>
+
+<section class="blk char" data-n="III">
+  <div class="wrap char-grid">
+    <div class="album two">
+      <figure class="snap"><img src="https://image.tmdb.org/t/p/w1280/1uZIkohvYHalbUMFz4HVGs2ePob.jpg" alt="" loading="lazy" style="object-position:75% 40%"><i></i><i></i></figure>
+      <figure class="snap"><img src="https://image.tmdb.org/t/p/w780/91XXLh6iY3IQkjUH7rQBKX8hXCq.jpg" alt="" loading="lazy" style="object-position:50% 30%"><i></i><i></i></figure>
+    </div>
+    <article class="dossier">
+      <span class="piece emb-text" aria-hidden="true">♞&#xFE0E;</span>
+      <p class="move"><b>Конь.</b> Ходит буквой «Г» и перепрыгивает через фигуры — совсем как его сюжет.</p>
+      <p class="role">Частный детектив, сценарист-самоучка</p>
+      <h3><span class="nm-first">Флетчер</span><span class="nm-last">Флетчер</span><span class="nm-as">Хью Грант</span></h3>
+      <p class="desc">Скользкий, болтливый и очень довольный собой частный сыщик. Главред таблоида Большой Дэйв нанял его, чтобы нарыть грязь на Микки, — но Флетчер решил, что материал стоит дороже. Он оформил всё в сценарий и пришёл к Рэймонду с предложением: двадцать миллионов фунтов, и история никогда не выйдет на экраны.</p>
+      <div class="fact"><p class="fact-h">Интересный факт</p><p>Хью Грант впервые снялся у Ричи в «Агентах А.Н.К.Л.» (2015), а Флетчер стал одной из самых неожиданных ролей в его карьере — от романтического героя до шантажиста с акцентом кокни.</p></div>
+    </article>
+  </div>
+</section>
+
+<section class="blk char flip" data-n="III">
+  <div class="wrap char-grid">
+    <div class="album two">
+      <figure class="snap"><img src="https://image.tmdb.org/t/p/w1280/bTRQ0EdIwNTiRZWlrRhXJvqIZZu.jpg" alt="" loading="lazy"><i></i><i></i></figure>
+      <figure class="snap"><img src="https://image.tmdb.org/t/p/w780/uXkt4XfGwfIl7ZeZ38OHg91JQUW.jpg" alt="" loading="lazy" style="object-position:50% 30%"><i></i><i></i></figure>
+    </div>
+    <article class="dossier">
+      <span class="piece emb-text" aria-hidden="true">♛&#xFE0E;</span>
+      <p class="move"><b>Ферзь.</b> Самая сильная фигура на доске — и единственная, кому можно ходить куда угодно.</p>
+      <p class="role">Жена Микки, «королева»</p>
+      <h3><span class="nm-first">Розалинд</span><span class="nm-last">Пирсон</span><span class="nm-as">Мишель Докери</span></h3>
+      <p class="desc">Розалинд — не «жена босса», а его равный партнёр. Она держит собственный бизнес — автомастерскую, где работают одни женщины, — разговаривает с бандитами на их языке и не боится остаться с врагом один на один. Флетчер называет её «королевой», и это, пожалуй, единственный пункт сценария, с которым никто не спорит.</p>
+      <div class="fact"><p class="fact-h">Интересный факт</p><p>Мишель Докери прославилась ролью аристократки леди Мэри в «Аббатстве Даунтон» — и в «Джентльменах» сыграла её полную противоположность с лондонским акцентом.</p></div>
+    </article>
+  </div>
+</section>
+
+<section class="blk minor" data-n="III">
+  <div class="wrap">
+    <h3 class="h3">Раскройте несколько второстепенных, но не менее ярких персонажей</h3>
+    <div class="minis">
+      <figure class="mini"><div class="oval"><img src="https://image.tmdb.org/t/p/w185/5FdalJbrbZ5UCsED5rFrXpvbqJa.jpg" alt="Колин Фаррелл"></div><figcaption>Тренер</figcaption></figure>
+      <figure class="mini"><div class="oval"><img src="https://image.tmdb.org/t/p/w185/zWZDvqMInsficgm4o3W2cRJ6tmn.jpg" alt="Генри Голдинг"></div><figcaption>Сухой Глаз</figcaption></figure>
+      <figure class="mini"><div class="oval"><img src="https://image.tmdb.org/t/p/w185/jcMhXWICSi4QjQttJVhFSiKVvpF.jpg" alt="Джереми Стронг"></div><figcaption>Мэттью</figcaption></figure>
+      <figure class="mini"><div class="oval"><img src="https://image.tmdb.org/t/p/w185/9atfOgIxhfOKvv2be8HEp6SzOct.jpg" alt="Эдди Марсан"></div><figcaption>Большой Дэйв</figcaption></figure>
+    </div>
+    <button class="btn" type="button" aria-expanded="false" aria-controls="minor">Открыть досье</button>
+    <div class="panel" id="minor">
+      <div>
+        <div class="mcards">
+          <article class="mcard"><img src="https://image.tmdb.org/t/p/w500/3u0tIxR2dDG28R5NpjpTqP67Utz.jpg" alt="" loading="lazy"><div><h4>Тренер</h4><p class="who">Колин Фаррелл, тренер по боксу</p><p>Ирландец в клетчатом спортивном костюме, который держит зал для трудных подростков. Его ученики грабят ферму Микки и снимают это как клип, а Тренеру приходится разгребать последствия.</p><p class="tiny">Клетчатый костюм Тренера стал одним из самых узнаваемых образов фильма</p></div></article>
+          <article class="mcard"><img src="https://image.tmdb.org/t/p/w500/8l2DxP39kRDcMN5rZrG1cG7tZ0n.jpg" alt="" loading="lazy"><div><h4>Сухой Глаз</h4><p class="who">Генри Голдинг, амбициозный гангстер</p><p>Молодой и нетерпеливый подручный лорда Джорджа. Он хочет получить бизнес Микки целиком и не собирается ждать, пока старый король сам уйдёт.</p><p class="tiny">Голдинг стал звездой после «Безумно богатых азиатов» (2018)</p></div></article>
+          <article class="mcard"><img src="https://image.tmdb.org/t/p/w500/jcMhXWICSi4QjQttJVhFSiKVvpF.jpg" alt="" loading="lazy"><div><h4>Мэттью</h4><p class="who">Джереми Стронг, миллиардер</p><p>Американский покупатель, готовый выложить за империю Микки 400 миллионов. Говорит мягко, улыбается вежливо — и ведёт свою игру, чтобы сбить цену.</p><p class="tiny">Стронг известен по роли Кендалла Роя в «Наследниках»</p></div></article>
+          <article class="mcard"><img src="https://image.tmdb.org/t/p/w500/yNoh53V5tgPJOZSpMl80Lm3lrlh.jpg" alt="" loading="lazy"><div><h4>Большой Дэйв</h4><p class="who">Эдди Марсан, главред таблоида</p><p>Редактор жёлтой газеты, которого Микки публично унизил на светском вечере. Дэйв не простил — и нанял Флетчера, чтобы тот нашёл на Пирсона компромат.</p><p class="tiny">Марсан сыграл инспектора Лестрейда в «Шерлоке Холмсе» Ричи</p></div></article>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" data-n="III">
+  <div class="wrap"><p class="statement">Каждый из них — маленькое звено в большой криминальной цепи. Но именно их столкновения превращают фильм в настоящий аттракцион.</p></div>
+</section>
+
+<!-- ===================== ГЛАВА IV ===================== -->
+<section class="opener" id="ch4" data-n="IV" data-title="Почерк Гая Ричи">
+  <svg class="emb" viewBox="0 0 400 220" aria-hidden="true">
+    <defs><g id="op4"><text x="200" y="196" text-anchor="middle" fill="currentColor" font-family="Cormorant Garamond, serif" font-size="230" font-weight="500">IV</text></g></defs>
+    <use href="#op4" class="e-shadow" filter="url(#soft)"/><use href="#op4" class="e-light"/><use href="#op4" class="e-base"/>
+  </svg>
+  <p class="op-kicker">Глава четвёртая</p>
+  <h2>Почерк Гая Ричи</h2>
+  <i class="op-rule" aria-hidden="true"></i>
+</section>
+
+<section class="blk" data-n="IV">
+  <div class="wrap"><p class="statement">В «Джентльменах» узнаётся всё, за что Ричи полюбили в конце девяностых: ансамбль негодяев, пересекающиеся сюжетные линии и финал, который переворачивает всё с ног на голову.</p></div>
+</section>
+
+<section class="blk ref" data-n="IV">
+  <div class="wrap">
+    <div class="ref-head"><p class="kick">Приём №1</p><h3 class="h3">Возвращение к корням</h3></div>
+    <div class="ref-grid">
+      <div class="shelf"><div class="vol ox"><i class="bands"></i><span class="yr">1998</span><span class="tt">Карты, деньги, два ствола<small>Дебют: карточный долг, четверо приятелей и лондонский криминал</small></span><i class="bands"></i></div></div>
+      <div class="ref-copy">
+        <p class="big">Ричи начинал с двух фильмов, которые задали моду на британскую криминальную комедию.</p>
+        <p class="body">Спустя двадцать лет он вернулся к той же формуле — но сменил мелких жуликов на миллионеров, а подворотни — на гостиные с камином. Герои «Джентльменов» уже не мечтают разбогатеть: они решают, как сохранить то, что у них есть.</p>
+      </div>
+      <div class="shelf"><div class="vol"><i class="bands"></i><span class="yr">2000</span><span class="tt">Большой куш<small>Бриллиант, бокс и самый невнятный акцент в истории кино</small></span><i class="bands"></i></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="blk ref" data-n="IV">
+  <div class="wrap">
+    <div class="ref-head"><p class="kick">Приём №2</p><h3 class="h3">Кино о кино</h3></div>
+    <div class="ref-grid">
+      <figure class="devel"><img src="https://image.tmdb.org/t/p/w780/1uZIkohvYHalbUMFz4HVGs2ePob.jpg" alt="" loading="lazy" style="object-position:70% 40%"><figcaption>Флетчер «питчит» сценарий</figcaption></figure>
+      <div class="ref-copy">
+        <p class="big">Фильм постоянно напоминает, что он — фильм.</p>
+        <p class="body">Флетчер рассуждает о ракурсах и монтаже, предлагает «снять эту сцену красиво» и спорит о том, как лучше подать персонажа. Ричи как будто подсматривает за собственной кухней — и посмеивается над тем, как вообще делаются гангстерские фильмы.</p>
+      </div>
+      <figure class="devel"><img src="https://image.tmdb.org/t/p/w780/e87QYSgFOc1MA3pHGI8v2xcfo1D.jpg" alt="" loading="lazy" style="object-position:40% 50%"><figcaption>Тренер и Рэймонд</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="blk ref weave" data-n="IV" style="padding-bottom:clamp(40px,6vh,60px)">
+  <div class="wrap">
+    <div class="ref-head"><p class="kick">Приём №3</p><h3 class="h3">Твид и тартан</h3></div>
+    <div class="two" style="margin-top:0">
+      <p class="big">Костюмы здесь — отдельный персонаж. Каждый герой одет так, что о нём всё понятно с первого кадра.</p>
+      <p class="body" style="margin-top:0">Твидовые пиджаки Микки, кардиганы Рэймонда, кожаные куртки Флетчера и клетчатый спортивный костюм Тренера. Клетка проходит через весь фильм — даже начальные титры с именами актёров идут на фоне шотландки.</p>
+    </div>
+  </div>
+  <div class="loom" aria-hidden="true"><svg preserveAspectRatio="none"></svg><p class="loom-cap">Ткём клетку, пока вы листаете</p></div>
+  <div class="wrap">
+    <div class="swatches">
+      <figure class="devel"><img src="https://image.tmdb.org/t/p/w500/vqrRK4RdNM59RDqv1UhmRU3PAiL.jpg" alt="Колин Фаррелл на постере" loading="lazy"><figcaption>Тренер: клетчатый спорт-шик</figcaption></figure>
+      <figure class="devel"><img src="https://image.tmdb.org/t/p/w500/4UPB1MBeYOz5MyRjw86nUVt9nlc.jpg" alt="Чарли Ханнэм на постере" loading="lazy"><figcaption>Рэймонд: твид и очки</figcaption></figure>
+      <figure class="devel"><img src="https://image.tmdb.org/t/p/w500/3rod8faECzXSjTUHDjNQnVhef5h.jpg" alt="Генри Голдинг на постере" loading="lazy"><figcaption>Сухой Глаз: дублёнка</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="films" id="films" data-n="IV">
+  <div class="films-pin">
+    <div class="films-head">
+      <div><p class="kick">Приём №4</p><h3 class="h3">Вселенная Ричи — от дебюта до сериала</h3></div>
+      <p>Листайте дальше: страница светлеет, когда фильм выходит в центр.</p>
+    </div>
+    <div class="track">
+      <article class="fcard"><span class="yr">1998</span><h4>Карты, деньги, два ствола</h4><p>Дебют, который сделал Ричи знаменитым.</p><span class="take">Дубль 1</span></article>
+      <article class="fcard"><span class="yr">2000</span><h4>Большой куш</h4><p>Бриллиант, цыгане, подпольный бокс.</p><span class="take">Дубль 2</span></article>
+      <article class="fcard"><span class="yr">2008</span><h4>Рок-н-рольщик</h4><p>Лондонская недвижимость, русский олигарх и картина, которая всё время пропадает.</p><span class="take">Дубль 3</span></article>
+      <article class="fcard"><span class="yr">2009</span><h4>Шерлок Холмс</h4><p>Тот же Лондон, только викторианский. Ричи уходит в большой Голливуд.</p><span class="take">Дубль 4</span></article>
+      <article class="fcard"><span class="yr">2015</span><h4>Агенты А.Н.К.Л.</h4><p>Шпионский ретро-стиль и первая встреча с Хью Грантом.</p><span class="take">Дубль 5</span></article>
+      <article class="fcard"><span class="yr">2017</span><h4>Меч короля Артура</h4><p>Средневековье по-ричиевски, Чарли Ханнэм в главной роли.</p><span class="take">Дубль 6</span></article>
+      <article class="fcard"><span class="yr">2019</span><h4>Аладдин</h4><p>Самый кассовый фильм режиссёра — больше миллиарда долларов.</p><span class="take">Дубль 7</span></article>
+      <article class="fcard now"><span class="yr">2019</span><h4>Джентльмены</h4><p>Возвращение в криминальный Лондон.</p><span class="take">Снято!</span></article>
+      <article class="fcard"><span class="yr">2024</span><h4>Джентльмены. Сериал</h4><p>Netflix-спин-офф в том же мире: аристократы, фермы и семейный бизнес.</p><span class="take">Дубль 9</span></article>
+    </div>
+  </div>
+</section>
+
+<section class="blk" data-n="IV">
+  <div class="wrap"><p class="statement">Ричи не повторяет себя — он пересказывает себя, как Флетчер: с уверенностью человека, который точно знает, чем всё закончится.</p></div>
+</section>
+
+<!-- ===================== ГЛАВА V ===================== -->
+<section class="opener" id="ch5" data-n="V" data-title="Саундтрек">
+  <svg class="emb" viewBox="0 0 400 220" aria-hidden="true">
+    <defs><g id="op5"><text x="200" y="196" text-anchor="middle" fill="currentColor" font-family="Cormorant Garamond, serif" font-size="230" font-weight="500">V</text></g></defs>
+    <use href="#op5" class="e-shadow" filter="url(#soft)"/><use href="#op5" class="e-light"/><use href="#op5" class="e-base"/>
+  </svg>
+  <p class="op-kicker">Глава пятая</p>
+  <h2>Саундтрек</h2>
+  <i class="op-rule" aria-hidden="true"></i>
+</section>
+
+<section class="blk music" data-n="V">
+  <div class="wrap">
+    <div class="music-top">
+      <svg class="record" viewBox="-150 -150 300 300" aria-hidden="true">
+        <defs><linearGradient id="shine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".09"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+        <g class="spin">
+          <circle class="vinyl" r="146"/>
+          <g class="grooves"></g>
+          <circle class="lbl" r="52"/>
+          <path id="lblArc" d="M-34 0A34 34 0 1 1 34 0" fill="none"/>
+          <text class="lbl-t"><textPath href="#lblArc" startOffset="50%" text-anchor="middle">THE GENTLEMEN</textPath></text>
+          <circle r="4" fill="#0b0f16"/>
+        </g>
+        <circle class="shine" r="146"/>
+      </svg>
+      <div>
+        <p class="statement left">Музыка у Ричи не фон, а ещё один рассказчик.</p>
+        <p class="lead" style="margin-top:24px">Музыкальный супервайзер Мэтт Эйберл собрал саундтрек из кантри, краут-рока, соула, хип-хопа и британского грайма. Треки подобраны так, что почти каждый — комментарий к сцене, а иногда и шутка над героями.</p>
+      </div>
+    </div>
+    <div class="program">
+      <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=David+Rawlings+Cumberland+Gap"><span class="code">A1</span><span><b>Cumberland Gap</b><i>David Rawlings</i></span><span class="d">Открывает фильм: бар, пинта пива и Микки, рассуждающий о том, каково быть королём.</span></a>
+      <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Can+Vitamin+C"><span class="code">A2</span><span><b>Vitamin C</b><i>Can</i></span><span class="d">Звучит, когда Флетчер представляет «королеву» — Розалинд Пирсон.</span></a>
+      <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Johnny+Rivers+The+Snake"><span class="code">A3</span><span><b>The Snake</b><i>Johnny Rivers</i></span><span class="d">Играет в забегаловке, где «Тоддлеры» имели неосторожность нарваться на Тренера.</span></a>
+      <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=El+Michels+Affair+Shimmy+Shimmy+Ya"><span class="code">B1</span><span><b>Shimmy Shimmy Ya</b><i>El Michels Affair</i></span><span class="d">Инструментальный кавер на Ol' Dirty Bastard сопровождает флешбэк, где Рэймонд заметает следы.</span></a>
+      <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Cymande+Brothers+on+the+Slide"><span class="code">B2</span><span><b>Brothers on the Slide</b><i>Cymande</i></span><span class="d">Британский фанк семидесятых — в боксёрском зале Тренера.</span></a>
+      <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Paul+Jones+Free+Me"><span class="code">B3</span><span><b>Free Me</b><i>Paul Jones</i></span><span class="d">Финальная развязка, где все линии сходятся в одну точку.</span></a>
+      <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=The+Jam+That%27s+Entertainment"><span class="code">B4</span><span><b>That's Entertainment</b><i>The Jam</i></span><span class="d">Последняя сцена и титры. «Вот это развлечение» — лучший эпиграф ко всему фильму.</span></a>
+    </div>
+    <p class="prog-hint">Каждая строка открывает поиск трека на YouTube в новой вкладке</p>
+    <div class="composer">
+      <h3 class="h3">Музыка Кристофера Бенстеда</h3>
+      <p class="lead">Оригинальную музыку написал Кристофер Бенстед, постоянный соавтор Ричи. Его партитура почти не мешает песням: она подхватывает ритм монтажа и уступает место трекам там, где сцене нужна дерзость.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ГЛАВА VI ===================== -->
+<section class="opener" id="ch6" data-n="VI" data-title="Главная причина культовости">
+  <svg class="emb" viewBox="0 0 400 220" aria-hidden="true">
+    <defs><g id="op6"><text x="200" y="196" text-anchor="middle" fill="currentColor" font-family="Cormorant Garamond, serif" font-size="230" font-weight="500">VI</text></g></defs>
+    <use href="#op6" class="e-shadow" filter="url(#soft)"/><use href="#op6" class="e-light"/><use href="#op6" class="e-base"/>
+  </svg>
+  <p class="op-kicker">Глава шестая</p>
+  <h2>Главная причина культовости</h2>
+  <i class="op-rule" aria-hidden="true"></i>
+</section>
+
+<section class="blk" data-n="VI">
+  <div class="wrap">
+    <p class="statement">«Джентльмены» — это не ностальгия по девяностым, а фильм режиссёра, который умеет смеяться над собственным стилем.</p>
+    <div class="two">
+      <div>
+        <p class="lead">Подражатели Ричи обычно копируют внешнее: быстрый монтаж, крутых парней и закадровый голос. Но держится его кино на другом — на удовольствии от самой истории и от того, как её рассказывают.</p>
+        <p class="lead">В «Джентльменах» сталкиваются старые деньги и новые, аристократы и бандиты, жёлтая пресса и ютуб-клипы. Ричи смешивает всё это с британской иронией — и получается портрет Англии, где поместье можно сдать под ферму, а шантаж оформить как сценарий.</p>
+      </div>
+      <div>
+        <p class="lead">Фильм не притворяется серьёзнее, чем он есть. Он честно развлекает — и именно поэтому его хочется пересматривать, ловя реплики, детали костюмов и сюжетные ловушки, которые с первого раза не замечаешь.</p>
+        <p class="lead">Лучшее доказательство — продолжение: спустя несколько лет история выросла в сериал, а слово «джентльмен» снова стало звучать немного угрожающе.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="final" data-n="VI">
+  <div class="final-pin">
+    <div class="final-page">
+      <p class="sp-head">НАТ. ДОМ РЭЙМОНДА — НОЧЬ</p>
+      <div class="fl"><p class="sp-char">ФЛЕТЧЕР</p><p class="sp-line type">Ну что, вам понравился мой сценарий?</p></div>
+      <div class="fl"><p class="sp-char">РЭЙМОНД</p><p class="sp-line type">Понравился. Мы даже знаем, чем он заканчивается.</p></div>
+      <div class="fl"><p class="sp-char">ФЛЕТЧЕР</p><p class="sp-line type">И чем же?</p></div>
+      <div class="fl"><p class="sp-char">РЭЙМОНД</p><p class="sp-line type">Садись в машину, Флетчер.</p></div>
+      <p class="fade">ЗАТЕМНЕНИЕ.</p>
+    </div>
+    <div class="bars" aria-hidden="true"><i class="t"></i><i class="b"></i></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="logo"><small>THE</small><span>Джентльмены</span></div>
+</footer>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script>
-{
-  const $ = (s, r = document) => r.querySelector(s);
-  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
-  let seed = 5;
-  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-
-  // неровный край фотобумаги
-  const pts = [], N = 48, j = () => (rnd() * 2.2).toFixed(2), at = i => (i / N * 100).toFixed(2) + "%";
-  for (let i = 0; i <= N; i++) pts.push(`${at(i)} ${j()}px`);
-  for (let i = 0; i <= N; i++) pts.push(`calc(100% - ${j()}px) ${at(i)}`);
-  for (let i = N; i >= 0; i--) pts.push(`${at(i)} calc(100% - ${j()}px)`);
-  for (let i = N; i >= 0; i--) pts.push(`${j()}px ${at(i)}`);
-  $(".print").style.clipPath = `polygon(${pts.join(",")})`;
-
-  // заголовок по буквам; не шире страницы
-  const hero = $(".hero"), h1 = $("h1"), word = $("h1 .word");
-  word.innerHTML = [...word.textContent].map(c => `<span class="l">${c}</span>`).join("");
-  const fit = () => {
-    h1.style.fontSize = "";
-    const cs = getComputedStyle(hero), avail = hero.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), w = word.offsetWidth;
-    if (w > avail) h1.style.fontSize = parseFloat(getComputedStyle(h1).fontSize) * avail / w * .98 + "px";
-  };
-  fit();
-  addEventListener("resize", fit);
-
-  const st = $(".statement");
-  st.innerHTML = st.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(" ");
-
-  // слепое тиснение: блик смещается к источнику света, тень — от него
-  const seal = $(".seal"), eL = $(".e-light"), eS = $(".e-shadow"), light = { x: -1, y: -.5 };
-  const setLight = () => {
-    const m = Math.hypot(light.x, light.y) || 1, dx = light.x / m * 2.2, dy = light.y / m * 2.2;
-    eL.setAttribute("transform", `translate(${dx.toFixed(2)} ${dy.toFixed(2)})`);
-    eS.setAttribute("transform", `translate(${(-dx).toFixed(2)} ${(-dy).toFixed(2)})`);
-  };
-  setLight();
-  if (matchMedia("(pointer: fine)").matches) {
-    addEventListener("pointermove", e => {
-      const r = seal.getBoundingClientRect();
-      light.x = e.clientX - (r.left + r.width / 2);
-      light.y = e.clientY - (r.top + r.height / 2);
-      setLight();
-    });
-  }
-
-  const motion = document.documentElement.classList.contains("motion") && window.gsap && window.ScrollTrigger;
-  if (!motion) {
-    document.documentElement.classList.remove("motion");
-    if (document.fonts) document.fonts.ready.then(fit);
-  } else {
-    gsap.registerPlugin(ScrollTrigger);
-    ScrollTrigger.config({ ignoreMobileResize: true });
-
-    // появление: свет скользит по тиснению, буквы проступают, снимок ложится в уголки
-    gsap.timeline({ defaults: { ease: "power2.out" } })
-      .from(seal, { opacity: 0, duration: 1 }, 0)
-      .fromTo(light, { x: -1, y: -.2 }, { x: 1, y: -.6, duration: 1.8, ease: "sine.inOut", onUpdate: setLight }, 0)
-      .from(".credit", { opacity: 0, letterSpacing: ".7em", duration: 1.1 }, .3)
-      .from("h1 .the", { opacity: 0, y: 8, duration: .8 }, .5)
-      .from("h1 .l", { opacity: 0, y: 14, filter: "blur(6px)", duration: .9, stagger: .05 }, .6)
-      .from(".sub", { opacity: 0, y: 10, duration: .8 }, 1.3)
-      .from(".print-wrap", { opacity: 0, y: 34, rotation: -3, duration: 1.2, ease: "power3.out" }, 1)
-      .from(".corner", { scale: 0, duration: .45, stagger: .08, ease: "back.out(2)" }, 1.6)
-      .from(".cast.left li", { opacity: 0, x: -14, duration: .6, stagger: .07 }, 1.5)
-      .from(".cast.right li", { opacity: 0, x: 14, duration: .6, stagger: .07 }, 1.5)
-      .from(".note", { opacity: 0, duration: .5 }, 2.3)
-      .fromTo(".note path", { strokeDasharray: 60, strokeDashoffset: 60 }, { strokeDashoffset: 0, duration: .6 }, 2.4);
-
-    // скролл: калька поднимается, как в старом альбоме, и снимок становится чётким
-    const lift = st => gsap.timeline({ scrollTrigger: st })
-      .to(".glassine", { rotationX: -100, transformPerspective: 1800, duration: 1, ease: "power1.inOut" }, 0)
-      .to(".glassine", { opacity: 0, duration: .4, ease: "none" }, .45)
-      .fromTo(".photo", { filter: "grayscale(1) sepia(.14) contrast(.9)" }, { filter: "grayscale(1) sepia(.14) contrast(1.06)", duration: 1, ease: "none" }, 0);
-    const mm = gsap.matchMedia();
-    mm.add("(min-width: 861px)", () => { lift({ trigger: ".hero", start: "top top", end: "+=80%", pin: true, scrub: .6 }); });
-    mm.add("(max-width: 860px)", () => { lift({ trigger: ".print-wrap", start: 0, end: "bottom top+=120", scrub: .6 }); });
-
-    // экран 2
-    gsap.from(".rule i", { scaleX: 0, transformOrigin: i => i ? "0% 50%" : "100% 50%", duration: 1.1, ease: "power2.inOut", scrollTrigger: { trigger: ".rule", start: "top 85%" } });
-    gsap.from(".rule b", { scale: 0, rotation: -45, duration: .7, ease: "power2.out", scrollTrigger: { trigger: ".rule", start: "top 85%" } });
-    gsap.fromTo(".statement .w", { opacity: .1, y: 12 }, { opacity: 1, y: 0, ease: "none", stagger: .08, scrollTrigger: { trigger: ".statement", start: "top 80%", end: "bottom 50%", scrub: .5 } });
-    // бархат соскальзывает с витрины; к концу страницы он гарантированно снят
-    const vitrine = $(".vitrine");
-    gsap.timeline({ scrollTrigger: {
-      trigger: vitrine, start: "top 80%", scrub: .6,
-      end: () => { const r = vitrine.getBoundingClientRect(); return Math.min(r.top + scrollY + r.height / 2 - innerHeight * .45, ScrollTrigger.maxScroll(window) - 2); }
-    } })
-      .to(".velvet", { xPercent: 115, rotation: 5, skewX: -6, duration: 1, ease: "power1.in" })
-      .from(".heirloom figcaption > *", { opacity: 0, y: 10, duration: .3, stagger: .1 }, .65);
-    gsap.from(".text p", { opacity: 0, y: 24, duration: .9, stagger: .15, ease: "power2.out", scrollTrigger: { trigger: ".text", start: "top 85%" } });
-    gsap.fromTo(".ribbon", { height: 64 }, { height: () => innerHeight * .62, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: .4, invalidateOnRefresh: true } });
-
-    if (document.fonts) document.fonts.ready.then(() => { fit(); ScrollTrigger.refresh(); });
-    addEventListener("load", () => ScrollTrigger.refresh());
-  }
-}
-</script>
+<script src="main.js"></script>
 </body>
 </html>
