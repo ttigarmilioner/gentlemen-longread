@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Джентльмены — вариант A: таблоид</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Oswald:wght@500;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Unbounded:wght@800&display=swap" rel="stylesheet">
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>
+<style>
+  /* Вариант A — первая полоса таблоида Большого Дэйва.
+     Газетная бумага, типографская краска, красный «шапочный» блок,
+     растровая печать фото и жёлтый маркер редактора. */
+  :root {
+    --paper: #ebeae4;
+    --paper-2: #dedcd3;
+    --ink: #121212;
+    --ink-2: #4b4a46;
+    --red: #c40f09;
+    --hl: #ffe04a;
+    --f-head: "Oswald", "Arial Narrow", sans-serif;
+    --f-body: "PT Serif", Georgia, serif;
+    --f-hand: "Caveat", cursive;
+    --f-wide: "Unbounded", "Arial Black", sans-serif;
+    --pad: clamp(16px, 4vw, 56px);
+    --hero: url(https://image.tmdb.org/t/p/w1280/vh4H4PxF2cJQly6BEb18kCIHL3r.jpg);
+  }
+  * { box-sizing: border-box; min-width: 0; }
+  html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
+  body { margin: 0; background: #2b2a27; color: var(--ink); font: 17px/1.6 var(--f-body); overflow-x: clip; }
+  p, h1, h2, figure { margin: 0; }
+  img { display: block; max-width: 100%; }
+
+  .switch { position: fixed; z-index: 50; right: 12px; bottom: 12px; display: flex; gap: 6px; font: 13px var(--f-body); }
+  .switch a { padding: 8px 12px; background: var(--ink); color: var(--paper); text-decoration: none; border-radius: 2px; }
+  .switch a[aria-current] { background: var(--red); }
+
+  /* ---------- полоса 1 ---------- */
+  .page { position: relative; max-width: 1280px; margin: 0 auto; background: var(--paper); box-shadow: 0 30px 80px rgba(0, 0, 0, .55); }
+  .page::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .35; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .28 0 0 0 0 .25 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .front { min-height: 100vh; padding: 0 var(--pad) 40px; display: flex; flex-direction: column; }
+  .mast { display: flex; align-items: stretch; gap: 0; margin: 0 calc(var(--pad) * -1); border-bottom: 4px solid var(--ink); }
+  .mast-logo { background: var(--red); color: #fff; padding: 14px var(--pad) 10px; font: 700 clamp(30px, 4.4vw, 58px)/.9 var(--f-head); text-transform: uppercase; letter-spacing: -.01em; }
+  .mast-logo small { display: block; font-size: .32em; letter-spacing: .4em; margin-bottom: 4px; }
+  .mast-meta { flex: 1; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px var(--pad); font: 14px/1.35 var(--f-body); }
+  .mast-meta b { display: block; font: 700 15px var(--f-head); text-transform: uppercase; letter-spacing: .04em; }
+  .price { flex: none; width: 66px; height: 66px; border-radius: 50%; border: 3px solid var(--ink); display: grid; place-items: center; font: 700 22px/1 var(--f-head); }
+
+  .kicker { display: flex; align-items: center; gap: 14px; margin-top: 18px; }
+  .kicker .ex { background: var(--ink); color: var(--hl); padding: 6px 12px 4px; font: 700 18px/1 var(--f-head); text-transform: uppercase; letter-spacing: .06em; }
+  .kicker .by { font: 800 clamp(11px, 1vw, 14px)/1.2 var(--f-wide); letter-spacing: .2em; text-transform: uppercase; }
+  .kicker .by b { color: var(--red); }
+
+  .head { margin-top: 6px; font: 700 clamp(48px, 12vw, 190px)/.86 var(--f-head); text-transform: uppercase; letter-spacing: -.02em; white-space: nowrap; }
+  .head .the { display: block; font-size: .2em; letter-spacing: .5em; line-height: 1.1; color: var(--red); margin-left: .1em; }
+  .head .l { display: inline-block; }
+
+  .front-grid { flex: 1; display: grid; grid-template-columns: 7fr 5fr; gap: clamp(20px, 3vw, 44px); margin-top: 18px; padding-top: 18px; border-top: 2px solid var(--ink); }
+  .photo { position: relative; min-height: 340px; background: #000; overflow: hidden; }
+  .photo .base, .photo .dots { position: absolute; inset: 0; background: var(--hero) 78% 30% / cover no-repeat; }
+  .photo .base { filter: grayscale(1) contrast(1.35) brightness(.9); }
+  .motion .photo .base { opacity: 0; }
+  .photo .dots { filter: grayscale(1) contrast(1.6); --d: 4.4px;
+    -webkit-mask: radial-gradient(circle, #000 calc(var(--d) * .5), transparent calc(var(--d) * .5 + .6px)) 0 0 / 6px 6px;
+            mask: radial-gradient(circle, #000 calc(var(--d) * .5), transparent calc(var(--d) * .5 + .6px)) 0 0 / 6px 6px; }
+  html:not(.motion) .photo .dots { display: none; }
+  .photo figcaption { position: absolute; left: 0; bottom: 0; background: var(--paper); padding: 6px 12px 4px 0; font: italic 14px var(--f-body); }
+  .ring { position: absolute; left: 63%; top: 6%; width: 22%; height: 46%; overflow: visible; }
+  .ring ellipse, .arrow path { fill: none; stroke: var(--red); stroke-width: 4; stroke-linecap: round; }
+  .photo .note { position: absolute; left: 40%; top: 2%; font: 700 clamp(26px, 2.6vw, 36px)/1 var(--f-hand); color: var(--red); transform: rotate(-6deg); background: rgba(235, 234, 228, .88); padding: 0 8px; }
+
+  .side { display: flex; flex-direction: column; gap: 22px; }
+  .deck { font: italic 400 clamp(26px, 2.8vw, 40px)/1.12 var(--f-body); }
+  .deck b { font-style: normal; font-weight: 700; background: linear-gradient(var(--hl), var(--hl)) 0 88% / var(--hlw, 100%) 40% no-repeat; }
+  .cast h2 { font: 700 15px var(--f-head); text-transform: uppercase; letter-spacing: .06em; border-bottom: 2px solid var(--ink); padding-bottom: 4px; margin-bottom: 4px; }
+  .cast ol { list-style: none; margin: 0; padding: 0; }
+  .cast li { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; border-bottom: 1px dotted rgba(18, 18, 18, .4); font-size: 15px; break-inside: avoid; }
+  .cast li span { color: var(--ink-2); }
+  .cast li em { font-style: normal; font-weight: 700; color: var(--red); }
+  .sticker { align-self: flex-start; background: var(--hl); padding: 14px 18px 12px; transform: rotate(-3deg); box-shadow: 3px 4px 0 var(--ink); font: 15px/1.3 var(--f-body); max-width: 300px; }
+  .sticker b { display: block; font: 700 34px/1 var(--f-head); }
+
+  /* ---------- полоса 2 ---------- */
+  .front-page { z-index: 2; }
+  .stage { perspective: 1800px; margin-top: 30px; }
+  .inside { position: relative; min-height: 100vh; padding: 0 var(--pad) 80px; transform-origin: 0 50%; }
+  .folio { display: flex; justify-content: space-between; padding: 12px 0 8px; border-bottom: 2px solid var(--ink); font: 700 14px var(--f-head); text-transform: uppercase; letter-spacing: .06em; }
+  .folio span:last-child { color: var(--red); }
+  .statement { margin-top: clamp(36px, 7vh, 70px); max-width: 21ch; font: 700 clamp(34px, 5.2vw, 76px)/1.02 var(--f-head); text-transform: uppercase; letter-spacing: -.01em; }
+  .statement .w { background: linear-gradient(var(--hl), var(--hl)) 0 86% / 100% 46% no-repeat; padding: 0 .04em; }
+  .motion .statement .w { background-size: 0% 46%; }
+  .inside-grid { display: grid; grid-template-columns: 6fr 5fr; gap: clamp(24px, 4vw, 60px); margin-top: clamp(36px, 6vh, 60px); align-items: start; }
+  .cols { column-gap: 28px; column-rule: 1px solid rgba(18, 18, 18, .25); }
+  @media (min-width: 1180px) { .cols { columns: 2; } }
+  .cols p { margin-bottom: 14px; }
+  .cols p:first-child::first-letter { float: left; font: 700 76px/.8 var(--f-head); color: var(--red); margin: 6px 8px 0 0; }
+  .exclusive { position: relative; transform: rotate(2deg); }
+  .exclusive .img { position: relative; background: #000; border: 8px solid #fff; box-shadow: 0 16px 30px rgba(0, 0, 0, .35); }
+  .exclusive img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+  .tape { position: absolute; width: 110px; height: 30px; background: rgba(255, 236, 160, .75); top: -14px; }
+  .tape.l { left: -20px; transform: rotate(-24deg); }
+  .tape.r { right: -20px; transform: rotate(20deg); }
+  .exclusive figcaption { margin-top: 12px; font: 14px/1.4 var(--f-body); }
+  .exclusive figcaption b { font: 700 14px var(--f-head); text-transform: uppercase; color: var(--red); margin-right: 6px; }
+  .exclusive .note2 { position: absolute; left: -8%; bottom: -70px; color: var(--red); font: 700 30px/1 var(--f-hand); transform: rotate(-4deg); }
+  .exclusive .note2 svg { position: absolute; left: 76%; top: -50px; overflow: visible; }
+
+  @media (max-width: 860px) {
+    .front-grid, .inside-grid { grid-template-columns: 1fr; }
+    .photo { min-height: 300px; }
+    .exclusive { margin: 20px 10px 90px; }
+  }
+  @media (max-width: 560px) {
+    .mast { flex-wrap: wrap; }
+    .mast-logo { width: 100%; }
+    .mast-meta { font-size: 13px; }
+    .price { width: 52px; height: 52px; font-size: 18px; }
+    .cols { columns: 1; }
+    .cast ol { columns: 1; }
+    .kicker .by { letter-spacing: .1em; }
+  }
+</style>
+</head>
+<body>
+<nav class="switch" aria-label="Варианты"><a href="../a/" aria-current="page">A</a><a href="../b/">B</a><a href="../../">Сайт</a></nav>
+
+<div class="page front-page">
+  <!-- ПОЛОСА 1 -->
+  <section class="front">
+    <header class="mast">
+      <div class="mast-logo"><small>THE</small>GENTLEMEN</div>
+      <div class="mast-meta">
+        <p><b>Лондон, 2019</b>Ежедневный листок о больших деньгах и плохих манерах</p>
+        <span class="price" aria-label="Цена 50 пенсов">50p</span>
+      </div>
+    </header>
+
+    <div class="kicker"><span class="ex">Эксклюзив</span><span class="by">Фильм <b>Гая Ричи</b></span></div>
+    <h1 class="head" aria-label="The Джентльмены"><span class="the">THE</span><span class="word">ДЖЕНТЛЬМЕНЫ</span></h1>
+
+    <div class="front-grid">
+      <figure class="photo">
+        <div class="base"></div>
+        <div class="dots"></div>
+        <svg class="ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="50" rx="46" ry="46"/></svg>
+        <p class="note" aria-hidden="true">какой-то тип</p>
+        <figcaption>Фигуранты дела в полном составе</figcaption>
+      </figure>
+      <div class="side">
+        <p class="deck">Почему этот фильм <b>стал культовым</b></p>
+        <div class="cast">
+          <h2>Фигуранты</h2>
+          <ol>
+            <li>Мэттью Макконахи <span>Микки</span></li>
+            <li>Чарли Ханнэм <span>Рэймонд</span></li>
+            <li>Хью Грант <em>Флетчер</em></li>
+            <li>Мишель Докери <span>Розалинд</span></li>
+            <li>Колин Фаррелл <span>Тренер</span></li>
+            <li>Генри Голдинг <span>Сухой Глаз</span></li>
+            <li>Джереми Стронг <span>Мэттью</span></li>
+            <li>Эдди Марсан <span>Большой Дэйв</span></li>
+          </ol>
+        </div>
+        <p class="sticker"><b>£20 000 000</b>столько рассказчик просит за то, чтобы эта история не вышла</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="stage">
+  <div class="page inside">
+    <!-- ПОЛОСА 2 -->
+    <div class="folio"><span>The Gentlemen</span><span>Стр. 2</span></div>
+    <h2 class="statement">«Джентльмены» — фильм, которым Гай Ричи вернулся туда, с чего начинал: в криминальный Лондон, где у каждого бандита безупречный костюм и запасной план.</h2>
+    <div class="inside-grid">
+      <div class="cols">
+        <p>После голливудских блокбастеров — «Шерлока Холмса», «Меча короля Артура» и диснеевского «Аладдина» — режиссёр снова собрал ансамбль обаятельных негодяев, британский сленг и сюжет, который складывается, как пазл, только к финалу.</p>
+        <p>При бюджете около 22 миллионов долларов фильм собрал в прокате больше 115 миллионов, а через несколько лет превратился в сериал Netflix.</p>
+      </div>
+      <figure class="exclusive">
+        <div class="img"><img src="https://image.tmdb.org/t/p/w780/vj6uRrdfW13LpZVi6xaIhLbT3D2.jpg" alt="Золотой дерринджер в футляре — подарок Микки жене"></div>
+        <i class="tape l" aria-hidden="true"></i><i class="tape r" aria-hidden="true"></i>
+        <figcaption><b>Только у нас</b>Золотой дерринджер из футляра Пирсонов</figcaption>
+        <p class="note2" aria-hidden="true">подарок жене. заряжен.
+          <svg width="90" height="60" viewBox="0 0 90 60"><path class="arrow-p" d="M4 54 C30 50 60 34 80 6 M80 6 l-2 18 M80 6 l-16 8" fill="none" stroke="#c40f09" stroke-width="3" stroke-linecap="round"/></svg>
+        </p>
+      </figure>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+{
+  const motion = document.documentElement.classList.contains("motion") && window.gsap && window.ScrollTrigger;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+  // заголовок по буквам, полоса 2 — по словам (для маркера)
+  const word = $(".head .word");
+  word.innerHTML = [...word.textContent].map(c => `<span class="l">${c}</span>`).join("");
+  // заголовок всегда во всю ширину полосы, как настоящая «шапка» таблоида
+  const head = $(".head");
+  const fit = () => {
+    head.style.fontSize = "";
+    const avail = head.clientWidth, w = word.getBoundingClientRect().width;
+    if (w > 0) head.style.fontSize = Math.min(260, parseFloat(getComputedStyle(head).fontSize) * avail / w * .995) + "px";
+  };
+  word.style.display = "inline-block";
+  fit();
+  addEventListener("resize", fit);
+  if (document.fonts) document.fonts.ready.then(fit);
+  const st = $(".statement");
+  st.innerHTML = st.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(" ");
+
+  if (!motion) {
+    document.documentElement.classList.remove("motion");
+  } else {
+    gsap.registerPlugin(ScrollTrigger);
+    const ring = $(".ring ellipse"), rl = ring.getTotalLength();
+    const arrow = $(".arrow-p"), al = arrow.getTotalLength();
+    gsap.set(ring, { strokeDasharray: rl, strokeDashoffset: rl });
+    gsap.set(arrow, { strokeDasharray: al, strokeDashoffset: al });
+
+    // печать полосы: валик проходит сверху вниз, буквы падают оттиском, фото собирается из растра
+    gsap.timeline({ defaults: { ease: "power3.out" } })
+      .from(".front", { clipPath: "inset(0 0 100% 0)", duration: 1.1, ease: "power2.inOut" })
+      .from(".mast-logo", { xPercent: -100, duration: .6 }, .4)
+      .from(".mast-meta > *", { y: -20, opacity: 0, stagger: .08, duration: .5 }, .6)
+      .from(".kicker > *", { x: -30, opacity: 0, stagger: .1, duration: .5 }, .8)
+      .from(".head .the", { opacity: 0, letterSpacing: "1.2em", duration: .7 }, .9)
+      .from(".head .l", { yPercent: -110, scaleY: 1.4, opacity: 0, transformOrigin: "50% 0", stagger: .045, duration: .45, ease: "back.out(2.2)" }, 1)
+      .fromTo(".photo .dots", { "--d": "0px" }, { "--d": "6.4px", duration: 1.6, ease: "power1.inOut" }, 1.3)
+      .to(".photo .base", { opacity: 1, duration: .8 }, 2.5)
+      .to(".photo .dots", { opacity: 0, duration: .8 }, 2.5)
+      .from(".deck", { y: 30, opacity: 0, duration: .7 }, 1.5)
+      .fromTo(".deck b", { "--hlw": "0%" }, { "--hlw": "100%", duration: .6, ease: "power2.inOut" }, 2.1)
+      .from(".cast li", { opacity: 0, x: 20, stagger: .05, duration: .4 }, 1.7)
+      .from(".sticker", { scale: 2.4, rotation: -20, opacity: 0, duration: .45, ease: "power4.in" }, 2.4)
+      .to(ring, { strokeDashoffset: 0, duration: .8, ease: "power2.inOut" }, 2.8)
+      .from(".photo .note", { opacity: 0, y: 10, duration: .5 }, 3.2);
+
+    // полоса 2 перелистывается как газетная страница
+    gsap.fromTo(".inside", { rotationY: -38, xPercent: 6, opacity: .2 }, {
+      rotationY: 0, xPercent: 0, opacity: 1, ease: "none",
+      scrollTrigger: { trigger: ".stage", start: "top bottom", end: "top 20%", scrub: .6 }
+    });
+    // редакторский маркер проходит по словам
+    gsap.to(".statement .w", {
+      backgroundSize: "100% 46%", stagger: .1, ease: "none",
+      scrollTrigger: { trigger: ".statement", start: "top 75%", end: "bottom 35%", scrub: .5 }
+    });
+    gsap.from(".cols p", { y: 30, opacity: 0, stagger: .15, duration: .8, scrollTrigger: { trigger: ".cols", start: "top 82%" } });
+    gsap.timeline({ scrollTrigger: { trigger: ".exclusive", start: "top 78%" } })
+      .from(".exclusive .img", { y: -60, rotation: -10, opacity: 0, duration: .8, ease: "back.out(1.6)" })
+      .from(".tape", { scale: 1.8, opacity: 0, stagger: .1, duration: .3, ease: "power4.in" }, .5)
+      .from(".exclusive figcaption", { opacity: 0, duration: .4 }, .8)
+      .from(".note2", { opacity: 0, x: -10, duration: .4 }, .9)
+      .to(arrow, { strokeDashoffset: 0, duration: .6 }, 1.1);
+  }
+}
+</script>
+</body>
+</html>
