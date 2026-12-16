@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://image.tmdb.org">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Forum&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Unbounded:wght@800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>
 </head>
 <body>
@@ -22,7 +22,10 @@
       <defs>
         <radialGradient id="pool"><stop offset="0" stop-color="#ffc56b" stop-opacity=".55"/><stop offset=".45" stop-color="#ffc56b" stop-opacity=".16"/><stop offset="1" stop-color="#ffc56b" stop-opacity="0"/></radialGradient>
         <radialGradient id="floorPool"><stop offset="0" stop-color="#ffc56b" stop-opacity=".22"/><stop offset="1" stop-color="#ffc56b" stop-opacity="0"/></radialGradient>
-        <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5c5955"/><stop offset=".55" stop-color="#34322f"/><stop offset="1" stop-color="#1f1d1b"/></linearGradient>
+        <linearGradient id="roomBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3c1460"/><stop offset=".45" stop-color="#7a2fb8"/><stop offset="1" stop-color="#24093a"/></linearGradient>
+        <radialGradient id="roomGlow" cx=".5" cy=".42" r=".7"><stop offset="0" stop-color="#e7b6ff" stop-opacity=".28"/><stop offset="1" stop-color="#e7b6ff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="spillFloor"><stop offset="0" stop-color="#b45cff" stop-opacity=".5"/><stop offset="1" stop-color="#b45cff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="spillAir"><stop offset="0" stop-color="#9b3cf0" stop-opacity=".32"/><stop offset=".5" stop-color="#9b3cf0" stop-opacity=".12"/><stop offset="1" stop-color="#9b3cf0" stop-opacity="0"/></radialGradient>
       </defs>
       <g class="vworld"></g>
     </svg>
@@ -74,7 +77,12 @@
       </figure>
       <div class="text">
         <p>После голливудских блокбастеров — «Шерлока Холмса», «Меча короля Артура» и диснеевского «Аладдина» — режиссёр снова собрал ансамбль обаятельных негодяев, британский сленг и сюжет, который складывается, как пазл, только к финалу.</p>
-        <p>При бюджете около 22 миллионов долларов фильм собрал в прокате больше 115 миллионов, а через несколько лет превратился в сериал Netflix.</p>
+        <p>При бюджете около <mark class="num">22 миллионов долларов</mark> фильм собрал в прокате <mark class="num">больше 115 миллионов</mark>, а через несколько лет превратился в сериал Netflix.</p>
+        <dl class="facts">
+          <div><dt>Бюджет</dt><dd><span class="cnt" data-to="22">22</span> млн $</dd></div>
+          <div><dt>Сборы</dt><dd><span class="cnt" data-to="115">115</span>+ млн $</dd></div>
+          <div><dt>Сериал Netflix</dt><dd><span class="cnt" data-to="2024" data-from="2019">2024</span></dd></div>
+        </dl>
       </div>
     </div>
     <nav class="menu-card" aria-label="Оглавление">
@@ -224,12 +232,16 @@
 <section class="opera" id="subs">
   <div class="opera-in">
     <p class="scene-tag">Завязка: разговор на кухне, в пересказе</p>
-    <div class="surtitles">
-      <p class="st" data-focus="80% 40%"><b>Флетчер</b>Я написал сценарий, Рэймонд. Про вас и вашего босса.</p>
-      <p class="st" data-focus="22% 40%"><b>Рэймонд</b>Сценарий. И во сколько ты оцениваешь этот шедевр?</p>
-      <p class="st" data-focus="80% 40%"><b>Флетчер</b>Двадцать миллионов. Фунтов, разумеется.</p>
-      <p class="st" data-focus="22% 40%"><b>Рэймонд</b>Ты пришёл в мой дом, чтобы шантажировать меня?</p>
-      <p class="st" data-focus="80% 40%"><b>Флетчер</b>Ну что вы. Я пришёл продать вам права на экранизацию.</p>
+    <div class="dialogue">
+      <figure class="spk" data-who="Рэймонд"><i class="spk-face" style="background-image: url(https://image.tmdb.org/t/p/w500/4UPB1MBeYOz5MyRjw86nUVt9nlc.jpg); background-position: 50% 11%" aria-hidden="true"></i><figcaption>Рэймонд</figcaption></figure>
+      <div class="surtitles">
+      <p class="st" data-who="Флетчер"><b>Флетчер</b>Я написал сценарий, Рэймонд. Про вас и вашего босса.</p>
+      <p class="st" data-who="Рэймонд"><b>Рэймонд</b>Сценарий. И во сколько ты оцениваешь этот шедевр?</p>
+      <p class="st" data-who="Флетчер"><b>Флетчер</b>Двадцать миллионов. Фунтов, разумеется.</p>
+      <p class="st" data-who="Рэймонд"><b>Рэймонд</b>Ты пришёл в мой дом, чтобы шантажировать меня?</p>
+      <p class="st" data-who="Флетчер"><b>Флетчер</b>Ну что вы. Я пришёл продать вам права на экранизацию.</p>
+    </div>
+      <figure class="spk" data-who="Флетчер"><i class="spk-face" style="background-image: url(https://image.tmdb.org/t/p/w500/91XXLh6iY3IQkjUH7rQBKX8hXCq.jpg); background-position: 50% 22%" aria-hidden="true"></i><figcaption>Флетчер</figcaption></figure>
     </div>
     <div class="stage-frame">
       <img src="https://image.tmdb.org/t/p/w1280/1uZIkohvYHalbUMFz4HVGs2ePob.jpg" alt="Флетчер и Рэймонд на кухне у Рэймонда">
@@ -282,7 +294,6 @@
   <div class="cards-in">
     <div class="cards-head">
       <h3>Словарь джентльмена</h3>
-      <p class="hint">Визитные карточки сменяются при прокрутке</p>
       <p class="count"><span class="cur">1</span> / 6</p>
     </div>
     <div class="tray">
@@ -334,7 +345,6 @@
     <p class="kicker rv">Главное правило Микки Пирсона</p>
     <blockquote class="say">Чтобы быть королём джунглей, мало вести себя как король. Нужно быть королём.</blockquote>
     <cite class="rv">Микки Пирсон</cite>
-    <p class="chess-note rv">Дальше — расстановка фигур на доске Флетчера.</p>
   </div>
 </section>
 
@@ -355,7 +365,7 @@
       <p class="role">Хозяин подземной империи, «король джунглей»</p>
       <p class="name"><span class="first">Микки</span> <span class="last">Пирсон</span></p>
       <p class="as">Мэттью Макконахи</p>
-      <p class="desc">Американец, приехавший в Оксфорд по стипендии и быстро понявший, что собственный бизнес выгоднее учёбы. Свою империю Микки построил под землёй — буквально: фермы спрятаны в поместьях обедневших аристократов, которым нужны деньги на содержание замков. Теперь он хочет уйти на покой и продать бизнес за 400 миллионов долларов. Но стоит королю показать слабость, как джунгли просыпаются.</p>
+      <p class="desc">Американец, приехавший в Оксфорд по стипендии и быстро понявший, что собственный бизнес выгоднее учёбы. Свою империю Микки построил под землёй — буквально: фермы спрятаны в поместьях обедневших аристократов, которым нужны деньги на содержание замков. Теперь он хочет уйти на покой и продать бизнес за <mark class="num">400 миллионов долларов</mark>. Но стоит королю показать слабость, как джунгли просыпаются.</p>
       <div class="fact">
         <p class="fact-h">Интересный факт</p>
         <p>Рабочее название фильма — «Toff Guys», то есть «Парни-аристократы». Это прямой намёк на сделку Микки со старой английской знатью.</p>
@@ -409,7 +419,7 @@
       <p class="role">Частный детектив, сценарист-самоучка</p>
       <p class="name"><span class="first">Флетчер</span> <span class="last">Флетчер</span></p>
       <p class="as">Хью Грант</p>
-      <p class="desc">Скользкий, болтливый и очень довольный собой частный сыщик. Главред таблоида Большой Дэйв нанял его, чтобы нарыть грязь на Микки, — но Флетчер решил, что материал стоит дороже. Он оформил всё в сценарий и пришёл к Рэймонду с предложением: двадцать миллионов фунтов, и история никогда не выйдет на экраны.</p>
+      <p class="desc">Скользкий, болтливый и очень довольный собой частный сыщик. Главред таблоида Большой Дэйв нанял его, чтобы нарыть грязь на Микки, — но Флетчер решил, что материал стоит дороже. Он оформил всё в сценарий и пришёл к Рэймонду с предложением: <mark class="num">двадцать миллионов фунтов</mark>, и история никогда не выйдет на экраны.</p>
       <div class="fact">
         <p class="fact-h">Интересный факт</p>
         <p>Хью Грант впервые снялся у Ричи в «Агентах А.Н.К.Л.» (2015), а Флетчер стал одной из самых неожиданных ролей в его карьере — от романтического героя до шантажиста с акцентом кокни.</p>
@@ -472,7 +482,7 @@
           <article class="minor-card">
             <div class="ph"><img src="https://image.tmdb.org/t/p/w500/jcMhXWICSi4QjQttJVhFSiKVvpF.jpg" alt="" loading="lazy"></div>
             <div class="in"><h4>Мэттью</h4><p class="who">Джереми Стронг, миллиардер</p>
-              <p>Американский покупатель, готовый выложить за империю Микки 400 миллионов. Говорит мягко, улыбается вежливо — и ведёт свою игру, чтобы сбить цену.</p>
+              <p>Американский покупатель, готовый выложить за империю Микки <mark class="num">400 миллионов</mark>. Говорит мягко, улыбается вежливо — и ведёт свою игру, чтобы сбить цену.</p>
               <p class="tiny">Стронг известен по роли Кендалла Роя в «Наследниках»</p></div>
           </article>
           <article class="minor-card">
@@ -625,7 +635,6 @@
         <li><a class="tr" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Paul+Jones+Free+Me"><span class="n">6</span><span class="tt"><b>Free Me</b><i>Paul Jones</i></span><span class="d">Финальная развязка, где все линии сходятся в одну точку.</span></a></li>
         <li><a class="tr" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=The+Jam+That%27s+Entertainment"><span class="n">7</span><span class="tt"><b>That's Entertainment</b><i>The Jam</i></span><span class="d">Последняя сцена и титры. «Вот это развлечение» — лучший эпиграф ко всему фильму.</span></a></li>
       </ol>
-      <p class="pg-hint rv">Каждый номер программы открывает поиск трека на YouTube в новой вкладке</p>
     </div>
 
     <div class="composer">
@@ -669,8 +678,6 @@
       <div class="fl"><p class="sp-char">ФЛЕТЧЕР</p><p class="sp-line">И чем же?</p></div>
       <div class="fl"><p class="sp-char">РЭЙМОНД</p><p class="sp-line">Садись в машину, Флетчер.</p></div>
     </div>
-    <i class="drape l" aria-hidden="true"></i><i class="drape r" aria-hidden="true"></i>
-    <p class="sp-fade">ЗАТЕМНЕНИЕ.</p>
   </div>
 </section>
 </main>
@@ -681,6 +688,6 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="main.js"></script>
+<script src="main.js?v=2"></script>
 </body>
 </html>

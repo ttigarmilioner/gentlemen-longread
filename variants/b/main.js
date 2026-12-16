@@ -68,17 +68,39 @@
     el("path", { d: `M${cx - g0.w} ${g0.floor}L${cx + g0.w} ${g0.floor}L${cx + g5.w} ${g5.floor}L${cx - g5.w} ${g5.floor}Z`, fill: "#0f0907" }, W);
     for (let t = -4; t <= 4; t++) el("path", { d: `M${cx + t * 205} ${g0.floor}L${cx + t * 205 * S[5]} ${g5.floor}`, stroke: "rgba(240,229,204,.06)", "stroke-width": 2 }, W);
     S.forEach(s => { const g = geo(s); el("path", { d: `M${cx - g.w} ${g.floor}H${cx + g.w}`, stroke: "rgba(240,229,204,.05)", "stroke-width": 2 * s }, W); });
-    // дверь в глубине
-    const dw = g5.w * .72, dTop = g5.spring - 30 * S[5];
-    el("rect", { x: cx - dw - 8, y: dTop - 8, width: 2 * dw + 16, height: g5.floor - dTop + 8, fill: "#151110" }, W);
-    el("rect", { x: cx - dw, y: dTop, width: 2 * dw, height: g5.floor - dTop, fill: "url(#steel)", stroke: "#0b0706", "stroke-width": 4 }, W);
-    for (let i = 0; i < 9; i++) {
-      [dTop + 10, g5.floor - 10].forEach(yy => el("circle", { cx: cx - dw + 10 + i * (2 * dw - 20) / 8, cy: yy, r: 2.6, fill: "#7a7670" }, W));
+    // в глубине — комната фермы: фиолетовые лампы над пустыми лотками, за дубовой дверью
+    const dw = g5.w * .72, dTop = g5.spring - 30 * S[5], wy = (dTop + g5.floor) / 2, dH = g5.floor - dTop;
+    const defs = $(".vault defs");
+    const clip = el("clipPath", { id: "doorClip" }, defs);
+    el("rect", { x: cx - dw, y: dTop, width: 2 * dw, height: dH }, clip);
+    const room = el("g", { "clip-path": "url(#doorClip)" }, W);
+    el("rect", { x: cx - dw, y: dTop, width: 2 * dw, height: dH, fill: "url(#roomBg)" }, room);
+    // ряды ламп и лотков уходят вглубь к точке схода
+    const vx = cx, vyy = dTop + dH * .42;
+    for (let k = 0; k < 5; k++) {
+      const z = 1 - k * .19, half = dw * .95 * z;
+      const ly = vyy - (vyy - dTop - 8) * z, ty = vyy + (g5.floor - vyy - 6) * z;
+      for (const side of [-1, 1]) {
+        const x0 = vx + side * half * .12, x1 = vx + side * half;
+        el("path", { d: `M${x0} ${ty}L${x1} ${ty}L${x1} ${ty - 16 * z}L${x0} ${ty - 16 * z}Z`, fill: "#12061c", stroke: "#4a2268", "stroke-width": 1 }, room);
+        el("path", { d: `M${x0} ${ly}H${x1}`, stroke: "#f0c8ff", "stroke-width": 7 * z + 1.5, "stroke-linecap": "round", class: "glamp" }, room);
+        el("path", { d: `M${(x0 + x1) / 2} ${dTop}V${ly}`, stroke: "#2a1238", "stroke-width": 1.2 }, room);
+      }
     }
-    const wheel = el("g", { class: "wheel" }, W), wy = (dTop + g5.floor) / 2;
-    el("circle", { cx, cy: wy, r: 34, fill: "none", stroke: "#cfa84e", "stroke-width": 5 }, wheel);
-    for (let i = 0; i < 4; i++) { const a = i * Math.PI / 4; el("path", { d: `M${cx - 34 * Math.cos(a)} ${wy - 34 * Math.sin(a)}L${cx + 34 * Math.cos(a)} ${wy + 34 * Math.sin(a)}`, stroke: "#cfa84e", "stroke-width": 4 }, wheel); }
-    el("circle", { cx, cy: wy, r: 8, fill: "#cfa84e" }, wheel);
+    el("rect", { x: cx - dw, y: dTop, width: 2 * dw, height: dH, fill: "url(#roomGlow)" }, room);
+    el("rect", { x: cx - dw - 8, y: dTop - 8, width: 2 * dw + 16, height: 8, fill: "#151110" }, W);
+    [cx - dw - 8, cx + dw].forEach(x => el("rect", { x, y: dTop - 8, width: 8, height: dH + 8, fill: "#151110" }, W));
+    // фиолетовый свет, который выливается в коридор
+    const spill = el("g", { class: "spill" }, W);
+    el("ellipse", { cx, cy: g5.floor + 60, rx: 760, ry: 260, fill: "url(#spillFloor)" }, spill);
+    el("circle", { cx, cy: wy, r: 900, fill: "url(#spillAir)" }, spill);
+    // дубовая дверь с коваными полосами
+    const leaf = el("g", { class: "leaf" }, W);
+    el("rect", { x: cx - dw, y: dTop, width: 2 * dw, height: dH, fill: "#3a2416", stroke: "#0b0706", "stroke-width": 4 }, leaf);
+    for (let i = 1; i < 6; i++) el("path", { d: `M${cx - dw + i * dw / 3} ${dTop}V${g5.floor}`, stroke: "rgba(0,0,0,.45)", "stroke-width": 2 }, leaf);
+    [dTop + dH * .2, g5.floor - dH * .2].forEach(yy => el("rect", { x: cx - dw, y: yy - 5, width: 2 * dw, height: 10, fill: "#1c1714" }, leaf));
+    el("circle", { cx: cx + dw * .72, cy: wy, r: 9, fill: "none", stroke: "#cfa84e", "stroke-width": 3 }, leaf);
+    const glamps = $$(".glamp", W);
     // лампы под сводом: каждая со своим пятном света
     const bulbs = S.slice(0, 5).map(s => {
       const g = geo(s), by = g.crown + 80 * s, b = el("g", { class: "bulb" }, W);
@@ -117,18 +139,24 @@
       .from(".note span", { opacity: 0, duration: .5 }, 2.9)
       .to(arrows, { strokeDashoffset: 0, duration: .7 }, 3);
 
-    // скролл: створки расходятся, в подвале по очереди загораются лампы, колесо двери проворачивается
+    // скролл: створки расходятся, в коридоре загораются лампы, дверь в конце открывается — и всё заливает фиолетовым
     gsap.set(".descend", { opacity: 0, y: 20 });
-    const tl = gsap.timeline({ scrollTrigger: { trigger: "#estate", start: "top top", end: "+=130%", pin: true, scrub: .7 } })
-      .to(".door.l .face, .door.r .face", { scale: .96, duration: .12, ease: "none" }, 0)
-      .to(left, { xPercent: -54, rotationY: 14, transformPerspective: 1600, transformOrigin: "0% 50%", duration: .55, ease: "power2.in" }, .1)
-      .to(right, { xPercent: 54, rotationY: -14, transformPerspective: 1600, transformOrigin: "100% 50%", duration: .55, ease: "power2.in" }, .1)
-      .fromTo(W, { scale: 1.3, svgOrigin: "800 520" }, { scale: 1, svgOrigin: "800 520", duration: .75, ease: "none" }, .15)
-      .to(wheel, { rotation: 90, svgOrigin: `${cx} ${wy}`, duration: .2, ease: "power1.inOut" }, .72)
-      .to(".descend", { opacity: 1, y: 0, duration: .15 }, .62)
-      .to({}, { duration: .1 });
+    gsap.set(spill, { opacity: 0 });
+    gsap.set(glamps, { opacity: .25 });
+    const tl = gsap.timeline({ scrollTrigger: { trigger: "#estate", start: "top top", end: "+=150%", pin: true, scrub: .7 } })
+      .to(".door.l .face, .door.r .face", { scale: .96, duration: .1, ease: "none" }, 0)
+      .to(left, { xPercent: -54, rotationY: 14, transformPerspective: 1600, transformOrigin: "0% 50%", duration: .45, ease: "power2.in" }, .08)
+      .to(right, { xPercent: 54, rotationY: -14, transformPerspective: 1600, transformOrigin: "100% 50%", duration: .45, ease: "power2.in" }, .08)
+      .fromTo(W, { scale: 1.3, svgOrigin: "800 520" }, { scale: 1, svgOrigin: "800 520", duration: .45, ease: "none" }, .12)
+      .to(leaf, { scaleX: .06, skewY: -8, svgOrigin: `${cx - dw} ${wy}`, duration: .14, ease: "power2.in" }, .58)
+      .to(glamps, { opacity: 1, duration: .1, stagger: .008, ease: "none" }, .64)
+      .to(spill, { opacity: 1, duration: .16, ease: "power1.in" }, .66)
+      .to(bulbs, { opacity: .35, duration: .14 }, .7)
+      .to(W, { scale: 2.3, svgOrigin: `${cx} ${wy}`, duration: .3, ease: "power1.inOut" }, .7)
+      .to(".descend", { opacity: 1, y: 0, duration: .12 }, .82)
+      .to({}, { duration: .06 });
     bulbs.forEach((b, i) => {
-      tl.to(b, { keyframes: [{ opacity: .9, duration: .01 }, { opacity: .15, duration: .015 }, { opacity: 1, duration: .01 }, { opacity: .45, duration: .01 }, { opacity: 1, duration: .02 }] }, .26 + i * .07);
+      tl.to(b, { keyframes: [{ opacity: .9, duration: .01 }, { opacity: .15, duration: .015 }, { opacity: 1, duration: .01 }, { opacity: .45, duration: .01 }, { opacity: 1, duration: .02 }] }, .2 + i * .06);
     });
 
     /* ===== экран 2: дерринджер под лампой ===== */
@@ -197,13 +225,19 @@
       .to({}, { duration: .05 });
 
     /* ===== глава II: кухня как сцена, реплики идут титрами над ней ===== */
-    const sts = $$(".st"), simg = $(".stage-frame img"), seg = .7 / sts.length;
+    const sts = $$(".st"), seg = .7 / sts.length;
     const ot = gsap.timeline({ scrollTrigger: { trigger: "#subs", start: "top top", end: "+=260%", pin: true, scrub: .6 } })
       .to(".stage-frame .curtain", { scaleX: 0, duration: .18, ease: "power2.inOut" }, 0);
+    // кто говорит — тот крупнее и в свете; второй отступает в тень
+    const spk = $$(".spk");
+    gsap.set(spk, { scale: .84, opacity: .45, filter: "grayscale(.7) brightness(.7)" });
     sts.forEach((s, i) => {
       const t0 = .2 + i * seg;
-      ot.fromTo(s, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .04 }, t0)
-        .to(simg, { objectPosition: s.dataset.focus, duration: seg * .8, ease: "power1.inOut" }, t0);
+      ot.fromTo(s, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .04 }, t0);
+      spk.forEach(p => {
+        const on = p.dataset.who === s.dataset.who;
+        ot.to(p, on ? { scale: 1.18, opacity: 1, filter: "grayscale(0) brightness(1)", duration: .05 } : { scale: .84, opacity: .45, filter: "grayscale(.7) brightness(.7)", duration: .05 }, t0);
+      });
       if (i < sts.length - 1) ot.to(s, { opacity: 0, y: -12, duration: .04 }, t0 + seg - .04);
     });
     ot.to({}, { duration: .1 });
@@ -276,20 +310,23 @@
     gsap.from(".gramophone .arm", { rotation: -25, svgOrigin: "196 158", duration: .8, ease: "power2.out", delay: .4, scrollTrigger: { trigger: ".gramophone", start: "top 80%" } });
     gsap.from(".programme li", { opacity: 0, x: -16, duration: .5, stagger: .07, ease: "power2.out", scrollTrigger: { trigger: ".programme", start: "top 80%" } });
 
-    /* ===== финал: последние реплики, и бархатный занавес закрывается ===== */
-    gsap.set(".drape.l", { xPercent: -100 });
-    gsap.set(".drape.r", { xPercent: 100 });
-    gsap.set(".sp-fade", { opacity: 0 });
+    /* ===== финал: последние реплики печатаются, как в сценарии ===== */
     const fls = $$(".fin-page .fl");
-    const ft = gsap.timeline({ scrollTrigger: { trigger: "#final", start: "top top", end: "+=200%", pin: true, scrub: .6 } })
+    const ft = gsap.timeline({ scrollTrigger: { trigger: "#final", start: "top top", end: "+=140%", pin: true, scrub: .6 } })
       .from(".fin-page .sp-head", { opacity: 0, duration: .05 }, 0);
     fls.forEach((f, i) => {
       ft.from($(".sp-char", f), { opacity: 0, duration: .03 }, .05 + i * .12)
         .fromTo($(".sp-line", f), { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: .1, ease: "steps(24)" }, .07 + i * .12);
     });
-    ft.to(".drape.l, .drape.r", { xPercent: 0, duration: .25, ease: "power2.inOut" }, .66)
-      .to(".sp-fade", { opacity: 1, duration: .06 }, .9)
-      .to({}, { duration: .05 });
+    ft.to({}, { duration: .12 });
+
+    // цифры: под ними проводится маркер, счётчики добегают до значения
+    $$("mark.num").forEach(m => gsap.to(m, { backgroundSize: "100% .42em", duration: .9, ease: "power2.inOut", scrollTrigger: { trigger: m, start: "top 82%" } }));
+    $$(".facts .cnt").forEach(n => {
+      const to = +n.dataset.to, from = +(n.dataset.from || 0), o = { v: from };
+      n.textContent = from;
+      gsap.to(o, { v: to, duration: 1.6, ease: "power2.out", onUpdate: () => { n.textContent = Math.round(o.v); }, scrollTrigger: { trigger: ".facts", start: "top 85%" } });
+    });
 
     gsap.from(".logo", { opacity: 0, y: 30, duration: 1, ease: "power2.out", scrollTrigger: { trigger: ".footer", start: "top 90%" } });
 
