@@ -290,7 +290,7 @@ cite { display: block; margin-top: 20px; font: italic 18px var(--f-body); color:
 .minis .oil { aspect-ratio: 4 / 3; border-width: 6px; }
 .plaque-box { position: relative; }
 .plaque { position: relative; background: var(--paper); color: var(--ink); padding: clamp(24px, 3vw, 40px); box-shadow: 0 24px 50px rgba(0, 0, 0, .5); }
-.move { display: flex; gap: 16px; align-items: center; padding: 14px 18px; border-left: 4px solid var(--wax); background: rgba(138, 26, 43, .08); font-size: 17px; line-height: 1.5; color: var(--ink); }
+.move { display: flex; gap: 16px; align-items: center; padding: 14px 18px; border: 1px solid rgba(138, 26, 43, .35); border-radius: 40px 6px 6px 40px; background: rgba(138, 26, 43, .08); font-size: 17px; line-height: 1.5; color: var(--ink); }
 .move b { color: var(--wax); font: 400 1.25em/1 var(--f-disp); letter-spacing: .04em; }
 .piece { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--velvet); color: var(--gilt-2); font-size: 34px; line-height: 1; box-shadow: inset 0 0 0 2px var(--gilt); }
 .role { margin-top: 16px; font: italic 16px var(--f-body); color: var(--wax); }
