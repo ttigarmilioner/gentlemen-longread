@@ -120,13 +120,12 @@
     gsap.set(left, { clipPath: "inset(0 50% 0 0)" });
     gsap.set(right, { clipPath: "inset(0 0 0 50%)" });
 
-    const lines = $$(".crest .ln"), arrows = $$(".arr");
-    lines.concat(arrows).forEach(p => { const l = p.getTotalLength(); gsap.set(p, { strokeDasharray: l, strokeDashoffset: l }); });
+    const arrows = $$(".arr");
+    arrows.forEach(p => { const l = p.getTotalLength(); gsap.set(p, { strokeDasharray: l, strokeDashoffset: l }); });
 
     gsap.timeline({ defaults: { ease: "power3.out" } })
       .from(".frame .t, .frame .b", { scaleX: 0, duration: 1.1, ease: "power2.inOut" }, 0)
       .from(".frame .l, .frame .r", { scaleY: 0, duration: 1.1, ease: "power2.inOut" }, .1)
-      .to(lines, { strokeDashoffset: 0, duration: 1.3, stagger: .15, ease: "power1.inOut" }, .3)
       .from(".estate .credit", { opacity: 0, letterSpacing: "1em", duration: .9 }, .9)
       .from("h1 .the", { opacity: 0, y: 10, duration: .6 }, 1.1)
       .from("h1 .l", { yPercent: 60, opacity: 0, filter: "blur(8px)", stagger: .05, duration: .8 }, 1.15)
@@ -138,7 +137,6 @@
       .from(".note span", { opacity: 0, duration: .5 }, 2.9)
       .to(arrows, { strokeDashoffset: 0, duration: .7 }, 3);
 
-    gsap.to(".crest .steam", { y: -3, opacity: .55, duration: 1.6, ease: "sine.inOut", repeat: -1, yoyo: true, stagger: .4, delay: 2.4 });
 
     // скролл: створки расходятся, в коридоре загораются лампы, дверь в конце открывается — и всё заливает фиолетовым
     gsap.set(".descend", { opacity: 0, y: 20 });
