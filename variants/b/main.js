@@ -127,7 +127,6 @@
       .from(".frame .t, .frame .b", { scaleX: 0, duration: 1.1, ease: "power2.inOut" }, 0)
       .from(".frame .l, .frame .r", { scaleY: 0, duration: 1.1, ease: "power2.inOut" }, .1)
       .to(lines, { strokeDashoffset: 0, duration: 1.3, stagger: .15, ease: "power1.inOut" }, .3)
-      .from(".crest .coin circle", { scale: 0, transformOrigin: "50% 50%", duration: .5, stagger: .08, ease: "back.out(3)" }, 1.4)
       .from(".estate .credit", { opacity: 0, letterSpacing: "1em", duration: .9 }, .9)
       .from("h1 .the", { opacity: 0, y: 10, duration: .6 }, 1.1)
       .from("h1 .l", { yPercent: 60, opacity: 0, filter: "blur(8px)", stagger: .05, duration: .8 }, 1.15)
@@ -138,6 +137,8 @@
       .from(".guests .dots", { scaleX: 0, stagger: .06, duration: .5 }, 2.25)
       .from(".note span", { opacity: 0, duration: .5 }, 2.9)
       .to(arrows, { strokeDashoffset: 0, duration: .7 }, 3);
+
+    gsap.to(".crest .steam", { y: -3, opacity: .55, duration: 1.6, ease: "sine.inOut", repeat: -1, yoyo: true, stagger: .4, delay: 2.4 });
 
     // скролл: створки расходятся, в коридоре загораются лампы, дверь в конце открывается — и всё заливает фиолетовым
     gsap.set(".descend", { opacity: 0, y: 20 });
